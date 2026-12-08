@@ -79,6 +79,22 @@ discards every message.
 
 ## Session log
 
+### 2026-12-08 — Legal sweep: privacy and terms
+
+**Privacy.** Added notification history (kept 12 months, deleted with the
+account), friend flight follows, background calendar checks, aggregate
+statistics (the all-user percentile), Apple Maps on iPhone, and images loaded
+from other hosts (Wikimedia, flagcdn, airline sites). The deletion lists here
+and on `delete-account.html` now match what `deleteUserData` removes.
+
+**Terms.** New sections 5–9 (accounts and friends, purchases and
+subscriptions, flight information and alerts disclaimer, travel information
+and Travel Vault disclaimer, third-party content incl. the Wikipedia CC BY-SA
+carve-out and airline trademarks) and 23 (Apple's minimum EULA terms and
+Google Play). Governing law and arbitration seat Delaware → Georgia (where
+KeyQueue LLC is formed); small-claims exception and a 30-day arbitration
+opt-out. Template leftovers trimmed. Sections renumbered (no deep links used).
+
 ### 2026-07-26 — Mobile nav fix + beta page
 
 **Mobile nav.** The theme toggle was the last `<li>` inside `.nav-links`, so on
