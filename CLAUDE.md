@@ -14,15 +14,17 @@ climblog-site/
 ├── privacy.html            # Privacy Policy  (legal copy - do not reword)
 ├── terms.html              # Terms of Use    (legal copy - do not reword)
 ├── support.html            # Support contact form
-├── beta.html               # Beta invites (noindex - not linked from the nav)
 ├── delete-account.html     # Account deletion instructions (store requirement)
 ├── 404.html                # 404 AND every /u/{username} friend invite
 ├── apple-auth.html         # Android Apple sign-in return (App Link fallback; app audit C09-03)
 ├── assets/
 │   ├── css/tokens.css      # Design tokens - the palette source of truth
 │   ├── css/site.css        # Reset, layout, shared components
-│   ├── js/site.js          # Store + beta links, theme toggle, reveal, footer year
+│   ├── js/site.js          # Store links, mobile menu, theme toggle, reveal, footer year
 │   └── img/                # Favicons + og.png (generated from og.svg)
+├── partials/               # nav, footer, head-theme: stamped into pages by tools/build.mjs
+├── tools/build.mjs         # node tools/build.mjs [--check]: stamp partials
+├── tools/serve.py          # local preview with the GitHub Pages 404 fallback
 ├── design-system/          # Claude Design preview cards + build.mjs
 ├── .well-known/            # apple-app-site-association, assetlinks.json
 ├── CNAME                   # climblog.co
@@ -83,20 +85,20 @@ generated HTML — edit `build.mjs` and rebuild.
 - **Store links are centralized.** `STORE_LINKS` at the top of
   `assets/js/site.js` is the only place URLs go. Elements carry
   `data-store="ios|android"`; empty URLs render a "Coming soon" chip instead of
-  a dead link. `BETA_LINKS` / `data-beta` works identically for the TestFlight
-  and Firebase App Distribution invites on `beta.html`, falling back to
-  "Invites opening soon".
-- **`beta.html` is deliberately unlisted.** It carries `noindex, nofollow` and
-  is kept out of the nav, because both invite URLs admit anyone who has them
-  (public TestFlight link, App Distribution link). It is still linked from the
-  footer and from two spots on the homepage, and is shareable by URL. Drop the
-  noindex at GA.
-- Pages are hand-maintained HTML. Nav and footer markup is duplicated across
-  files by necessity — change one, change all six (404.html has no nav).
-- **Nav layout.** The theme toggle is a sibling of `.nav-links`, not a list
-  item: `.nav-links` takes `margin-left: auto` so desktop reads as one
-  right-aligned group, and under 640px flex `order` pulls the toggle up beside
-  the brand while the links take their own full-width row.
+  a dead link.
+- **Shared markup lives in `partials/`.** Pages carry `<!-- @partial nav -->`
+  ... `<!-- /@partial nav -->` markers (also `footer`, `head-theme`), and
+  `node tools/build.mjs` regenerates everything between them, setting
+  `aria-current="page"` on the matching link. Edit the partial, never the
+  stamped copy; run `node tools/build.mjs --check` before committing. Output is
+  committed, so GitHub Pages still deploys plain HTML with no build step.
+- **Nav layout.** Desktop: brand | links + "Get the app" | theme toggle.
+  Under 860px the links fold behind `.nav-toggle` into a panel. CSS only folds
+  them when `<html>` has the `js` class (added by the head-theme partial), so
+  the links stay visible without JavaScript. `[data-reveal]` is likewise only
+  hidden under `.js`.
+- **Beta is gone** (removed 2026-12-22, owner's call). No `beta.html`,
+  `BETA_LINKS` or beta CTAs; don't bring them back.
 
 ## Gotchas
 
@@ -111,16 +113,14 @@ generated HTML — edit `build.mjs` and rebuild.
   The `assetlinks.json` debug fingerprint is beta-only — remove it at GA.
 - **`og.png` is generated**, not hand-drawn: edit `assets/img/og.svg`, then
   `rsvg-convert -w 1200 -h 630 assets/img/og.svg -o assets/img/og.png`.
-- **The support form has no backend** (`action="#"`). It silently discards
-  submissions. Must be wired before launch.
+- **The support form has no backend.** It posts to `mailto:support@climblog.co`,
+  so Send message opens the visitor's email app with the message filled in.
 
 ## Local preview
 ```bash
-cd /Users/keymastrion/climblog-site
-python3 -m http.server 8899          # normal pages
+python3 tools/serve.py 8899   # serves 404.html for unknown paths, like GitHub Pages
 ```
-To exercise `/u/{username}` and the 404 fallback you need a server that serves
-`404.html` for unknown paths (GitHub Pages behavior).
+That fallback is what makes `/u/{username}` invites work locally.
 
 ## Work log → PROGRESS.md
 Session history, current WIP, and the open backlog live in **`PROGRESS.md`**.

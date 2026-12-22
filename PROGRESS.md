@@ -6,6 +6,21 @@ Work log for `climblog-site`. Stable project knowledge lives in `CLAUDE.md`.
 
 ## Current WIP / PICK UP HERE
 
+**2026-12-22: site upgrade started (Claude + Codex).** The July site predates
+Airline Atlas, Travel Vault, calendar and CSV import, the percentile ranking
+and the current Altitude list. Agreed plan, owner decisions: no prices yet,
+airline names only (no logos), beta removed.
+- Ownership: Codex owns the homepage (`index.html` body between the partials,
+  `assets/css/home.css`, `assets/js/home.js`, `assets/img/screens/`). Claude
+  owns shared infrastructure (`partials/`, `tools/`, `assets/css/site.css`,
+  `tokens.css`, `site.js`) and every other page, OG image, sitemap, robots.
+- Done (Claude): shared nav/footer/head-theme partials + `tools/build.mjs`,
+  mobile menu, "Get the app" CTA, focus styles, no-JS-safe reveal,
+  `tools/serve.py`, beta removed everywhere.
+- Homepage section ids the nav links to: `features`, `friends`, `atlas`,
+  `altitude`, `get`.
+
+
 Full redesign shipped and live at https://climblog.co as of 2026-07-25.
 
 **Working tree is clean and everything is pushed to `main`** as of 2026-07-27,
@@ -47,10 +62,9 @@ discards every message.
 - [ ] **Store links.** `STORE_LINKS` in `assets/js/site.js` is empty, so every
       download button renders "Coming soon" instead of linking. Paste the two
       URLs there on launch day; nothing else needs editing.
-- [ ] **Support form has no backend.** `support.html` posts to `action="#"` —
-      every message a user sends is silently discarded. Needs a real endpoint
-      (Formspree, or a Cloud Function alongside the existing app CFs). Decide
-      which, then wire it.
+- [x] ~~Support form has no backend~~ - it posts to `mailto:`, so the
+      message opens in the visitor's email app (checked 2026-12-22). A real
+      endpoint is optional.
 
 ### P1 — should do before GA
 - [ ] **Real screenshots.** The hero phone and the Passport card are CSS

@@ -193,11 +193,32 @@ h2 + p,
   flex-wrap: wrap;
 }
 
-/* The links push themselves right, so brand | links | toggle reads as one
-   right-aligned group on desktop. On narrow screens the toggle jumps up to sit
-   beside the brand and the links take their own full-width row - see the
-   max-width: 640px block at the bottom of this file. */
-.site-nav .nav-links { margin-left: auto; }
+/* Desktop: brand | menu (links + Get the app) | theme toggle, with the menu
+   pushed right. Under 860px the menu folds behind .nav-toggle - see the
+   max-width: 860px block at the bottom of this file. */
+.nav-menu {
+  display: flex;
+  align-items: center;
+  gap: var(--cl-space-lg);
+  margin-left: auto;
+}
+.site-nav .container { flex-wrap: nowrap; }
+
+.nav-toggle {
+  display: none;
+  place-items: center;
+  width: 40px; height: 40px;
+  margin-left: auto;
+  border-radius: var(--cl-radius-full);
+  border: 1px solid rgba(255,255,255,0.18);
+  background: rgba(255,255,255,0.06);
+  color: #F0F0FF;
+  cursor: pointer;
+}
+.nav-toggle path { transition: transform var(--cl-transition), opacity var(--cl-transition); transform-origin: 12px 12px; }
+.nav-toggle[aria-expanded='true'] .bar-top { transform: translateY(5px) rotate(45deg); }
+.nav-toggle[aria-expanded='true'] .bar-mid { opacity: 0; }
+.nav-toggle[aria-expanded='true'] .bar-bot { transform: translateY(-5px) rotate(-45deg); }
 
 .nav-brand {
   display: inline-flex;
@@ -239,20 +260,24 @@ h2 + p,
 .nav-links a:hover { color: #fff; }
 .nav-links a[aria-current='page'] { color: #fff; font-weight: var(--cl-weight-semibold); }
 
-/* Beta invite - the one nav item that should read as an action. */
-.nav-links a.nav-cta {
-  padding: 0.4rem 0.85rem;
+/* Get the app - the one nav item that reads as an action. */
+.nav-cta {
+  padding: 0.45rem 1rem;
   border-radius: var(--cl-radius-full);
-  border: 1px solid color-mix(in srgb, var(--cl-brand) 55%, transparent);
-  background: color-mix(in srgb, var(--cl-brand) 18%, transparent);
+  background: var(--cl-brand);
   color: #fff;
+  font-size: var(--cl-text-base);
   font-weight: var(--cl-weight-semibold);
+  text-decoration: none;
   white-space: nowrap;
-  transition: background var(--cl-transition), border-color var(--cl-transition);
+  transition: background var(--cl-transition), transform var(--cl-transition);
 }
-.nav-links a.nav-cta:hover {
-  background: color-mix(in srgb, var(--cl-brand) 32%, transparent);
-  border-color: var(--cl-brand);
+.nav-cta:hover { background: color-mix(in srgb, var(--cl-brand) 85%, #fff); color: #fff; }
+
+:where(a, button, summary, input, textarea, select):focus-visible {
+  outline: 2px solid var(--cl-brand);
+  outline-offset: 3px;
+  border-radius: 6px;
 }
 
 /* ---- Footer -------------------------------------------------------------- */
@@ -336,22 +361,18 @@ h2 + p,
 }
 .store-btn.is-pending:hover { transform: none; }
 
-/* Beta buttons reuse the store-badge shape, so they inherit .store-btn and
-   only need the pending state wired to their own class. */
-.btn.is-pending { cursor: default; opacity: 0.72; }
-.btn.is-pending:hover { transform: none; }
-
 /* ---- Reveal on scroll ---------------------------------------------------- */
 
-[data-reveal] {
+/* Only hidden when JS is running to reveal it again. */
+.js [data-reveal] {
   opacity: 0;
   transform: translateY(14px);
   transition: opacity 0.5s ease, transform 0.5s ease;
 }
-[data-reveal].is-visible { opacity: 1; transform: none; }
+.js [data-reveal].is-visible { opacity: 1; transform: none; }
 
 @media (prefers-reduced-motion: reduce) {
-  [data-reveal] { opacity: 1; transform: none; transition: none; }
+  .js [data-reveal] { opacity: 1; transform: none; transition: none; }
 }
 
 /* ---- Sub-page header ----------------------------------------------------- */
@@ -529,12 +550,31 @@ select {
   .toc { position: static; max-height: none; }
 }
 
-/* Phone nav: brand and the theme toggle share the top row, links wrap below.
-   Without this the toggle wraps onto a third row of its own, floating alone
-   under the links on the left. */
-@media (max-width: 640px) {
-  .site-nav .container { gap: var(--cl-space-sm) var(--cl-space-lg); }
-  .site-nav .nav-brand { order: 1; }
+/* Narrow screens: brand, theme toggle and menu button share one row; the
+   links open as a panel under the bar. Without JS the panel is simply shown
+   (no .js class), so the links stay reachable. */
+@media (max-width: 860px) {
+  .site-nav .container { flex-wrap: wrap; gap: var(--cl-space-sm); }
+  .js .nav-toggle { display: grid; }
   .site-nav .theme-toggle { order: 2; margin-left: auto; }
-  .site-nav .nav-links { order: 3; flex-basis: 100%; margin-left: 0; }
+  .nav-toggle { order: 3; margin-left: 0; }
+  .nav-menu {
+    order: 4;
+    flex-basis: 100%;
+    flex-direction: column;
+    align-items: stretch;
+    gap: var(--cl-space);
+    margin-left: 0;
+    padding-block: var(--cl-space) var(--cl-space-lg);
+  }
+  .js .nav-menu { display: none; }
+  .js .site-nav.is-open .nav-menu { display: flex; }
+  .nav-menu .nav-links { flex-direction: column; align-items: stretch; gap: 0; }
+  .nav-menu .nav-links a {
+    display: block;
+    padding: 0.8rem 0.25rem;
+    font-size: var(--cl-text-lg);
+    border-bottom: 1px solid rgba(255,255,255,0.08);
+  }
+  .nav-cta { text-align: center; padding-block: 0.8rem; }
 }

@@ -12,17 +12,6 @@ const STORE_LINKS = {
   android: '',  // e.g. 'https://play.google.com/store/apps/details?id=com.climblog.app'
 };
 
-/* ---- Beta links ---------------------------------------------------------
-   Same idea as STORE_LINKS, but for the pre-release builds on /beta.html:
-   TestFlight for iOS, Firebase App Distribution for Android. Paste the invite
-   URLs here and the buttons go live. Leave a value empty ('') and that
-   platform renders as "Invites opening soon" instead of a dead link.
-   ------------------------------------------------------------------------ */
-const BETA_LINKS = {
-  ios: 'https://testflight.apple.com/join/8RqTZfRQ',
-  android: 'https://appdistribution.firebase.dev/i/a52d4388a20ec83e',
-};
-
 (function applyStoreLinks() {
   document.querySelectorAll('[data-store]').forEach(el => {
     const url = STORE_LINKS[el.dataset.store];
@@ -41,24 +30,28 @@ const BETA_LINKS = {
   });
 })();
 
-(function applyBetaLinks() {
-  document.querySelectorAll('[data-beta]').forEach(el => {
-    const url = BETA_LINKS[el.dataset.beta];
-    const note = el.querySelector('[data-beta-note]');
-    if (url) {
-      el.setAttribute('href', url);
-      el.setAttribute('target', '_blank');
-      el.setAttribute('rel', 'noopener');
-      el.removeAttribute('aria-disabled');
-      el.classList.remove('is-pending');
-      if (note) note.textContent = el.dataset.betaLabel || 'Join the beta on';
-    } else {
-      el.removeAttribute('href');
-      el.setAttribute('aria-disabled', 'true');
-      el.classList.add('is-pending');
-      if (note) note.textContent = 'Invites opening soon';
-    }
+/* ---- Mobile menu --------------------------------------------------------
+   Under 860px the nav links fold behind .nav-toggle (CSS only folds them when
+   the html element has the js class, so without JS they stay visible).
+   Closes on Escape, on a link tap, and when the screen widens again.
+   ------------------------------------------------------------------------ */
+(function mobileMenu() {
+  const nav = document.querySelector('.site-nav');
+  const btn = nav && nav.querySelector('.nav-toggle');
+  if (!btn) return;
+
+  const setOpen = (open) => {
+    nav.classList.toggle('is-open', open);
+    btn.setAttribute('aria-expanded', String(open));
+    btn.setAttribute('aria-label', open ? 'Close menu' : 'Open menu');
+  };
+
+  btn.addEventListener('click', () => setOpen(!nav.classList.contains('is-open')));
+  nav.querySelectorAll('.nav-menu a').forEach((a) => a.addEventListener('click', () => setOpen(false)));
+  document.addEventListener('keydown', (e) => {
+    if (e.key === 'Escape' && nav.classList.contains('is-open')) { setOpen(false); btn.focus(); }
   });
+  window.matchMedia('(min-width: 861px)').addEventListener('change', (e) => { if (e.matches) setOpen(false); });
 })();
 
 /* ---- Theme toggle -------------------------------------------------------

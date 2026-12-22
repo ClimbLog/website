@@ -1,0 +1,11 @@
+<!-- Set theme before first paint so there is no flash of the wrong scheme.
+     The js class lets CSS fold the mobile menu only when the script can open it. -->
+<script>
+  (function () {
+    document.documentElement.classList.add('js');
+    try {
+      var t = localStorage.getItem('cl-theme');
+      if (t === 'dark' || t === 'light') document.documentElement.setAttribute('data-theme', t);
+    } catch (e) {}
+  })();
+</script>
