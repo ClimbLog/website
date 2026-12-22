@@ -16,7 +16,11 @@ airline names only (no logos), beta removed.
   `tokens.css`, `site.js`) and every other page, OG image, sitemap, robots.
 - Done (Claude): shared nav/footer/head-theme partials + `tools/build.mjs`,
   mobile menu, "Get the app" CTA, focus styles, no-JS-safe reveal,
-  `tools/serve.py`, beta removed everywhere.
+  `tools/serve.py`, beta removed everywhere. Support page rebuilt (quick
+  answers FAQ beside the form, paths checked against the app's Settings
+  labels); shared `.faq` component in site.css; new og.png from a real
+  capture (`tools/og.py`, og.svg retired); sitemap.xml + robots.txt;
+  og:image size/alt + twitter:image on every sub-page.
 - Homepage section ids the nav links to: `features`, `friends`, `atlas`,
   `altitude`, `get`.
 

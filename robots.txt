@@ -1,0 +1,5 @@
+User-agent: *
+Allow: /
+Disallow: /apple-auth.html
+
+Sitemap: https://climblog.co/sitemap.xml

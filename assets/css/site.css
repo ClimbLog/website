@@ -375,6 +375,65 @@ h2 + p,
   .js [data-reveal] { opacity: 1; transform: none; transition: none; }
 }
 
+/* ---- FAQ (shared: support page, homepage) ------------------------------
+   Native <details>/<summary>, so it works without JS and with a keyboard.
+   Markup: <div class="faq"><details class="faq-item"><summary>Q</summary>
+   <p>A</p></details>...</div>
+   ------------------------------------------------------------------------ */
+.faq {
+  border: 1px solid var(--border);
+  border-radius: var(--cl-radius-lg);
+  background: var(--surface);
+  overflow: hidden;
+}
+.faq-item + .faq-item { border-top: 1px solid var(--border); }
+.faq-item summary {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--cl-space);
+  padding: var(--cl-space-lg) var(--cl-space-xl);
+  font-weight: var(--cl-weight-semibold);
+  color: var(--text);
+  cursor: pointer;
+  list-style: none;
+}
+.faq-item summary::-webkit-details-marker { display: none; }
+.faq-item summary::after {
+  content: '';
+  flex: none;
+  width: 10px; height: 10px;
+  border-right: 2px solid var(--text-secondary);
+  border-bottom: 2px solid var(--text-secondary);
+  transform: translateY(-3px) rotate(45deg);
+  transition: transform var(--cl-transition);
+}
+.faq-item[open] summary::after { transform: translateY(2px) rotate(-135deg); }
+.faq-item summary:hover { color: var(--accent); }
+.faq-item summary:focus-visible { outline-offset: -3px; }
+.faq-item p {
+  padding: 0 var(--cl-space-xl) var(--cl-space-lg);
+  font-size: var(--cl-text-base);
+  color: var(--text-secondary);
+  text-wrap: pretty;
+}
+@media (prefers-reduced-motion: reduce) {
+  .faq-item summary::after { transition: none; }
+}
+
+/* ---- Support page --------------------------------------------------------- */
+.support-layout {
+  display: grid;
+  grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr);
+  gap: var(--cl-space-3xl);
+  align-items: start;
+}
+.support-heading { font-size: var(--cl-text-2xl); margin-bottom: var(--cl-space-lg); color: var(--text); }
+.support-tip { margin-top: var(--cl-space-lg); color: var(--text-secondary); font-size: var(--cl-text-sm); }
+@media (max-width: 900px) {
+  .support-layout { grid-template-columns: 1fr; gap: var(--cl-space-2xl); }
+}
+
 /* ---- Sub-page header ----------------------------------------------------- */
 
 .page-header {

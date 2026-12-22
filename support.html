@@ -15,7 +15,11 @@
   <meta property="og:title" content="Support — ClimbLog" />
   <meta property="og:description" content="Get help with ClimbLog." />
   <meta property="og:image" content="https://climblog.co/assets/img/og.png" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta property="og:image:alt" content="ClimbLog: your flights, logged and shared" />
   <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:image" content="https://climblog.co/assets/img/og.png" />
 
   <link rel="icon" href="/assets/img/favicon-32.png" sizes="32x32" />
   <link rel="apple-touch-icon" href="/assets/img/icon-180.png" />
@@ -44,8 +48,7 @@
   <style>
     body { display: flex; flex-direction: column; min-height: 100vh; }
     main { flex: 1; }
-    .form-card { max-width: 640px; }
-    .form-card .intro { color: var(--text-secondary); margin-bottom: var(--cl-space-2xl); }
+    .form-card .intro { color: var(--text-secondary); margin-bottom: var(--cl-space-xl); }
     .form-actions { margin-top: var(--cl-space-xl); }
   </style>
 </head>
@@ -89,14 +92,50 @@
   <div class="container">
     <p class="eyebrow" style="color: var(--cl-brand)">Support</p>
     <h1>How can we help?</h1>
-    <p>Email us at <a href="mailto:support@climblog.co">support@climblog.co</a> and we will get back to you as soon as we can.</p>
+    <p>Find a quick answer below, or send us a message and we will get back to you as soon as we can.</p>
   </div>
 </header>
 
 <main id="main" class="page-body">
-  <div class="container">
-    <div class="card form-card">
-      <p class="intro">Write to <a href="mailto:support@climblog.co">support@climblog.co</a>, or fill out the form below: <strong>Send message</strong> opens your email app with your message ready to send. To delete your account, see the <a href="/delete-account.html">Delete Account</a> page.</p>
+  <div class="container support-layout">
+    <section class="support-faq" aria-labelledby="faq-heading">
+      <h2 id="faq-heading" class="support-heading">Quick answers</h2>
+      <div class="faq">
+        <details class="faq-item">
+          <summary>I can't find my flight</summary>
+          <p>Search uses the flight number and date. If a flight is too old, too new or not in our data, tap <strong>Try manual entry</strong> on the Add Flight screen and fill in the route yourself. Manual flights count toward your map and stats like any other.</p>
+        </details>
+        <details class="faq-item">
+          <summary>How do I import flights from another app?</summary>
+          <p>Export a CSV from Flighty, myFlightRadar24, byAir, App in the Air, OpenFlights, FlightMemory or JetLovers. Then in ClimbLog open the <strong>Profile</strong> tab, tap the gear for App Settings, and choose <strong>Import Flights</strong>.</p>
+        </details>
+        <details class="faq-item">
+          <summary>My flight alerts aren't arriving</summary>
+          <p>Push alerts are part of Altitude. Check that notifications are allowed for ClimbLog in your phone's settings, then open <strong>Profile</strong>, tap your name, and review <strong>Flight Notifications</strong> and <strong>Friend Notifications</strong>. Live status is always shown in the app.</p>
+        </details>
+        <details class="faq-item">
+          <summary>Who can see my flights?</summary>
+          <p>Only your friends, and only what you choose. Open <strong>Profile</strong>, tap your name, then <strong>Flight Sharing</strong> to decide whether friends see your map and upcoming flights. People who aren't your friends never see them. You can block someone from <strong>Blocked Users</strong>.</p>
+        </details>
+        <details class="faq-item">
+          <summary>How do I restore or cancel Altitude?</summary>
+          <p>To restore a purchase on a new phone, open the Altitude screen and tap <strong>Restore Purchases</strong>. To cancel, use your App Store or Google Play subscription settings. Altitude stays on until the end of the period you paid for.</p>
+        </details>
+        <details class="faq-item">
+          <summary>Can I lock the app?</summary>
+          <p>Yes. Open <strong>Profile</strong>, tap your name, then <strong>Biometric Lock</strong>. ClimbLog will ask for Face ID, Touch ID or your fingerprint each time it opens.</p>
+        </details>
+        <details class="faq-item">
+          <summary>How do I delete my account?</summary>
+          <p>You can delete it in the app at any time. The <a href="/delete-account.html">Delete your account</a> page has the steps, plus how to ask us if you can't open the app.</p>
+        </details>
+      </div>
+      <p class="support-tip">You can also send feedback from inside the app: <strong>Profile</strong>, then the gear, then <strong>Send Feedback</strong>.</p>
+    </section>
+
+    <section class="card form-card" aria-labelledby="contact-heading">
+      <h2 id="contact-heading" class="support-heading">Contact us</h2>
+      <p class="intro">Fill in the form and <strong>Send message</strong> opens your email app with everything ready to send. Or write to <a href="mailto:support@climblog.co">support@climblog.co</a> directly.</p>
 
       <!-- No backend: the form composes an email to support@climblog.co. -->
       <form id="support-form" action="mailto:support@climblog.co" method="GET">
@@ -148,7 +187,7 @@
           });
         })();
       </script>
-    </div>
+    </section>
   </div>
 </main>
 
