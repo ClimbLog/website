@@ -115,6 +115,10 @@ generated HTML — edit `build.mjs` and rebuild.
   with the app repo's screenshot venv (it has Pillow):
   `~/ClimbLogApp/store-screenshots/tools/.venv/bin/python tools/og.py ~/ClimbLogApp/store-screenshots/work/raw/ios-01-map.png`.
   It frames a real app capture; `og.svg` is retired (2026-12-22).
+- **Homepage device images are generated.** `tools/devices.py` frames the
+  demo account's iPhone captures (~/ClimbLogApp/store-screenshots/work/raw) as
+  transparent WebPs in `assets/img/devices/`. Run it with the app repo's
+  screenshot venv. iPhone only, and never a capture that shows airline logos.
 - **`sitemap.xml` / `robots.txt`** list the five public pages. Add new public
   pages to the sitemap; `404.html` and `apple-auth.html` stay out (noindex).
 - **The support form has no backend.** It posts to `mailto:support@climblog.co`,

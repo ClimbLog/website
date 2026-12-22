@@ -10,10 +10,15 @@ Work log for `climblog-site`. Stable project knowledge lives in `CLAUDE.md`.
 Airline Atlas, Travel Vault, calendar and CSV import, the percentile ranking
 and the current Altitude list. Agreed plan, owner decisions: no prices yet,
 airline names only (no logos), beta removed.
-- Ownership: Codex owns the homepage (`index.html` body between the partials,
-  `assets/css/home.css`, `assets/js/home.js`, `assets/img/screens/`). Claude
-  owns shared infrastructure (`partials/`, `tools/`, `assets/css/site.css`,
-  `tokens.css`, `site.js`) and every other page, OG image, sitemap, robots.
+- Ownership: as of 2026-12-22 (evening) Claude owns the whole site, homepage
+  included; the owner dropped the Codex split. Codex's first homepage pass is
+  in history (9414585..9c88afb).
+- Homepage v2 (Claude): iPhone-only device renders from `tools/devices.py`
+  (titanium frame, Dynamic Island, side buttons, transparent WebP in
+  `assets/img/devices/`, shadows in CSS); no iPad shots, no stacked or cropped
+  screens; full-bleed globe with counting stats; HTML Airline Atlas cards built
+  from the app's own profile and fleet data (names only, no logos, so the
+  app's Atlas captures are never used here).
 - Done (Claude): shared nav/footer/head-theme partials + `tools/build.mjs`,
   mobile menu, "Get the app" CTA, focus styles, no-JS-safe reveal,
   `tools/serve.py`, beta removed everywhere. Support page rebuilt (quick

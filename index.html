@@ -86,208 +86,263 @@
 <!-- /@partial nav -->
 
 <main id="main" class="home">
+
+  <!-- Hero -->
   <section class="home-hero ctx-charcoal" aria-labelledby="hero-heading">
-    <div class="container home-split home-hero-layout">
+    <div class="container home-hero-layout">
       <div class="home-hero-copy">
+        <p class="home-eyebrow">The flight log with friends built in</p>
         <h1 id="hero-heading">Your flights,<br /><span>logged and shared</span></h1>
-        <p class="lede">Keep every flight in one place. See where you've been, track where you're headed, and stay connected to the people you fly with.</p>
+        <p class="lede">Keep every flight in one place, watch your map grow, and see when the people you love have landed.</p>
         <div class="btn-row home-downloads">
           <a class="btn btn-primary store-btn" data-store="ios" data-store-label="Download on the">
-            <svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M18.71 19.5c-.83 1.24-1.71 2.45-3.05 2.47-1.34.03-1.77-.79-3.29-.79-1.53 0-2 .77-3.27.82-1.31.05-2.3-1.32-3.14-2.53C4.25 17 2.94 12.45 4.7 9.39c.87-1.52 2.43-2.48 4.12-2.51 1.28-.02 2.5.87 3.29.87.78 0 2.26-1.07 3.8-.91.65.03 2.47.26 3.64 1.98-.09.06-2.17 1.28-2.15 3.81.03 3.02 2.65 4.03 2.68 4.04-.03.07-.42 1.44-1.38 2.83M13 3.5c.73-.83 1.94-1.46 2.94-1.5.13 1.17-.34 2.35-1.04 3.19-.69.85-1.83 1.51-2.95 1.42-.15-1.15.41-2.35 1.05-3.11z"/></svg>
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M16.37 12.62c-.02-2.33 1.9-3.45 1.99-3.5-1.08-1.58-2.77-1.8-3.37-1.82-1.43-.15-2.8.84-3.53.84-.73 0-1.85-.82-3.04-.8-1.56.02-3 .91-3.81 2.31-1.62 2.82-.41 7 1.17 9.29.77 1.12 1.69 2.38 2.9 2.33 1.16-.05 1.6-.75 3.01-.75 1.4 0 1.8.75 3.03.73 1.25-.02 2.04-1.14 2.81-2.27.88-1.3 1.25-2.56 1.27-2.62-.03-.01-2.43-.93-2.45-3.7zM14.06 5.77c.64-.78 1.07-1.85.95-2.93-.92.04-2.04.61-2.7 1.39-.59.69-1.11 1.79-.97 2.85 1.03.08 2.07-.52 2.72-1.31z"/></svg>
             <span><small data-store-note>Coming soon to</small><b>App Store</b></span>
           </a>
           <a class="btn btn-ghost store-btn" data-store="android" data-store-label="Get it on">
-            <svg width="22" height="22" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M1.337.924a1.486 1.486 0 0 0-.112.568v21.017c0 .217.045.419.124.6l11.155-11.087L1.337.924z"/><path fill="currentColor" d="M13.544 10.989l3.258-3.238L3.45.195a1.466 1.466 0 0 0-.946-.179l11.04 10.973z"/><path fill="currentColor" d="M22.018 13.298l-3.919 2.218-3.515-3.493 3.543-3.521 3.891 2.202a1.49 1.49 0 0 1 0 2.594z"/><path fill="currentColor" d="M13.544 13.056l-11 10.933c.298.036.612-.016.906-.183l13.324-7.54-3.23-3.21z"/></svg>
+            <svg width="17" height="17" viewBox="0 0 24 24" aria-hidden="true"><path fill="#34A853" d="M3.6 1.8 13.4 12 3.6 22.2c-.4-.2-.6-.6-.6-1.1V2.9c0-.5.2-.9.6-1.1z"/><path fill="#FBBC04" d="m16.8 8.6-3.4 3.4 3.4 3.4 3.9-2.2c.8-.5.8-1.7 0-2.2z"/><path fill="#4285F4" d="M3.6 1.8c.3-.2.8-.2 1.2 0l12 6.8-3.4 3.4z"/><path fill="#EA4335" d="m13.4 12 3.4 3.4-12 6.8c-.4.2-.9.2-1.2 0z"/></svg>
             <span><small data-store-note>Coming soon to</small><b>Google Play</b></span>
           </a>
         </div>
-        <p class="home-hero-note">No ads, ever. Free for your first 25 flights.</p>
+        <p class="home-hero-note">Free for your first 25 flights. No ads, ever.</p>
       </div>
-      <div class="home-hero-visual">
-        <div class="home-device hero-map"><img src="/assets/img/screens/globe-420.webp" srcset="/assets/img/screens/globe-420.webp 420w, /assets/img/screens/globe-840.webp 840w" sizes="(max-width: 600px) 50vw, 270px" width="840" height="1827" alt="ClimbLog map screen showing routes radiating from New York across the globe" fetchpriority="high" decoding="async" /></div>
-        <div class="home-device hero-stats"><img src="/assets/img/screens/stats-420.webp" srcset="/assets/img/screens/stats-420.webp 420w, /assets/img/screens/stats-840.webp 840w" sizes="(max-width: 600px) 40vw, 205px" width="840" height="1827" alt="ClimbLog demo statistics showing flight count, percentile ranking and countries visited" loading="lazy" decoding="async" /></div>
+      <div class="hero-devices" aria-label="ClimbLog on iPhone">
+        <img class="device hero-back" src="/assets/img/devices/feed-480.webp" srcset="/assets/img/devices/feed-480.webp 480w, /assets/img/devices/feed-960.webp 960w" sizes="(max-width: 860px) 46vw, 250px" width="480" height="1014" alt="ClimbLog Flight Feed listing friends' upcoming flights, such as Denver to Jackson and Seattle to Incheon" loading="lazy" decoding="async" />
+        <img class="device hero-front" src="/assets/img/devices/detail-480.webp" srcset="/assets/img/devices/detail-480.webp 480w, /assets/img/devices/detail-960.webp 960w" sizes="(max-width: 860px) 52vw, 290px" width="480" height="1014" alt="ClimbLog flight detail for British Airways 113 from London Heathrow to New York JFK, arrived on time, with gates, terminals and a route map" fetchpriority="high" decoding="async" />
       </div>
     </div>
   </section>
 
+  <!-- Log -->
   <section id="features" class="section home-log" aria-labelledby="log-heading">
     <div class="container home-split">
+      <div class="home-log-device">
+        <img class="device" src="/assets/img/devices/flights-480.webp" srcset="/assets/img/devices/flights-480.webp 480w, /assets/img/devices/flights-960.webp 960w" sizes="(max-width: 860px) 70vw, 300px" width="480" height="1014" alt="ClimbLog flight log listing past flights with routes, dates, flight numbers and distances" loading="lazy" decoding="async" />
+      </div>
       <div class="home-copy">
+        <p class="home-eyebrow">Your flight log</p>
         <h2 id="log-heading">Log a flight in seconds</h2>
-        <p class="lede">From your first flight to your next one, build a record of every trip.</p>
+        <p class="lede">Enter a flight number and date and ClimbLog does the rest, from the aircraft to the gate.</p>
         <ol class="home-steps">
-          <li><span aria-hidden="true">1</span><div><h3>Find your flight</h3><p>Enter a flight number and date. ClimbLog fills in the details, or you can enter them manually.</p></div></li>
-          <li><span aria-hidden="true">2</span><div><h3>Stay up to date</h3><p>See live status, changes to schedules and gates in the app.</p></div></li>
-          <li><span aria-hidden="true">3</span><div><h3>Make it your own</h3><p>Save your seat, aircraft, travel reason and the details that make each journey different.</p></div></li>
+          <li><span aria-hidden="true">1</span><div><h3>Find your flight</h3><p>Search by flight number and date, or enter any flight manually, however long ago you flew it.</p></div></li>
+          <li><span aria-hidden="true">2</span><div><h3>Follow it live</h3><p>Delays, gate changes and landings show up in the app as they happen.</p></div></li>
+          <li><span aria-hidden="true">3</span><div><h3>Make it yours</h3><p>Save your seat, aircraft and reason for travel. It all feeds into your stats.</p></div></li>
         </ol>
       </div>
-      <div class="home-visual home-log-visual">
-        <div class="home-device log-phone"><img src="/assets/img/screens/log-420.webp" srcset="/assets/img/screens/log-420.webp 420w, /assets/img/screens/log-840.webp 840w" sizes="(max-width: 600px) 50vw, 240px" width="840" height="1827" alt="Flight log with routes, dates, airlines and distances" loading="lazy" decoding="async" /></div>
-        <div class="home-device log-detail"><img src="/assets/img/screens/detail-420.webp" srcset="/assets/img/screens/detail-420.webp 420w, /assets/img/screens/detail-840.webp 840w" sizes="(max-width: 600px) 40vw, 205px" width="840" height="1827" alt="Flight detail screen with route map, times, gates and aircraft information" loading="lazy" decoding="async" /></div>
-      </div>
     </div>
   </section>
 
-  <section class="section home-world" aria-labelledby="world-heading">
+  <!-- World -->
+  <section class="section home-world ctx-charcoal" aria-labelledby="world-heading">
     <div class="container">
-      <header class="home-section-heading">
+      <header class="home-center-heading">
+        <p class="home-eyebrow">Map and stats</p>
         <h2 id="world-heading">Your world, mapped</h2>
-        <p class="lede">Watch your travel history take shape on a globe. Explore every route, filter by year, and see how far your flights have taken you.</p>
+        <p class="lede">Every route you have flown, on a globe you can spin. Filter by year and watch the numbers add up.</p>
       </header>
-      <div class="home-world-grid">
-        <figure class="home-world-map home-visual">
-          <div class="home-device home-tablet"><img src="/assets/img/screens/tablet-map-420.webp" srcset="/assets/img/screens/tablet-map-420.webp 420w, /assets/img/screens/tablet-map-840.webp 840w" sizes="(max-width: 650px) 90vw, 550px" width="840" height="1120" alt="Tablet view of the ClimbLog globe with flights connecting cities in North America and Europe" loading="lazy" decoding="async" /></div>
-        </figure>
-        <div class="home-world-stats">
-          <div class="home-visual home-stat-screen">
-            <div class="home-device"><img src="/assets/img/screens/stats-420.webp" srcset="/assets/img/screens/stats-420.webp 420w, /assets/img/screens/stats-840.webp 840w" sizes="(max-width: 650px) 60vw, 215px" width="840" height="1827" alt="ClimbLog demo profile showing 159 flights, 12 countries and top 11 percent of users" loading="lazy" decoding="async" /></div>
-          </div>
-          <div class="card home-stat-card" data-stat-panel>
-            <p class="home-demo-label">Example from the ClimbLog demo</p>
-            <div class="home-stat-grid">
-              <div><strong><span class="visually-hidden">159</span><span aria-hidden="true" data-count="159">159</span></strong><span>Flights</span></div>
-              <div><strong><span class="visually-hidden">429 thousand</span><span aria-hidden="true"><span data-count="429">429</span>K</span></strong><span>Miles flown</span></div>
-              <div><strong><span class="visually-hidden">12</span><span aria-hidden="true" data-count="12">12</span></strong><span>Countries</span></div>
-            </div>
-            <div class="home-ranking">
-              <div><span>All-user percentile</span><strong>Top 11%</strong></div>
-              <div class="home-rank-bar" aria-hidden="true"><span></span></div>
-              <p>Ahead of 89% of flyers in this example.</p>
-            </div>
-          </div>
+      <div class="world-layout" data-stat-panel>
+        <dl class="world-stats world-stats-left">
+          <div><dt>Flights</dt><dd><span data-count="159">159</span></dd></div>
+          <div><dt>Miles flown</dt><dd><span data-count="429">429</span>K</dd></div>
+          <div><dt>Countries</dt><dd><span data-count="12">12</span></dd></div>
+        </dl>
+        <div class="world-device">
+          <img class="device" src="/assets/img/devices/globe-480.webp" srcset="/assets/img/devices/globe-480.webp 480w, /assets/img/devices/globe-960.webp 960w" sizes="(max-width: 860px) 62vw, 320px" width="480" height="1014" alt="ClimbLog globe with flight routes radiating from New York to North America, Europe and South America" loading="lazy" decoding="async" />
         </div>
+        <dl class="world-stats world-stats-right">
+          <div><dt>Airports</dt><dd><span data-count="19">19</span></dd></div>
+          <div><dt>Time in the air</dt><dd>1<small>mo</small> 8<small>d</small></dd></div>
+          <div class="world-rank"><dt>Among ClimbLog flyers</dt><dd>Top <span data-count="11">11</span>%</dd>
+            <div class="world-rank-bar" aria-hidden="true"><span></span></div></div>
+        </dl>
       </div>
+      <p class="home-demo-note">Figures from the ClimbLog demo account.</p>
     </div>
   </section>
 
-  <section id="friends" class="section ctx-charcoal home-friends" aria-labelledby="friends-heading">
-    <div class="container home-split home-friends-layout">
+  <!-- Friends -->
+  <section id="friends" class="section home-friends" aria-labelledby="friends-heading">
+    <div class="container home-split">
       <div class="home-copy">
+        <p class="home-eyebrow">Friends</p>
         <h2 id="friends-heading">Flying is better when someone knows you landed</h2>
-        <p class="lede">Keep up with the people you care about, wherever they're flying next.</p>
-        <ul class="home-checklist">
-          <li>See your friends' upcoming trips in a shared Flight Feed.</li>
-          <li>Compare flight stats, countries visited and routes in common.</li>
-          <li>Get takeoff and landing alerts for friends' flights with Altitude.</li>
-        </ul>
-        <p class="home-share-link"><span>Share your profile with a link like</span><code>climblog.co/u/you</code></p>
+        <p class="lede">No more texting flight numbers. See where your friends and family are headed, and follow them from takeoff to touchdown.</p>
+        <ul class="home-checklist"><li><svg class="tick" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5 10 17l9-10"/></svg><span>See friends' upcoming trips in your Flight Feed.</span></li><li><svg class="tick" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5 10 17l9-10"/></svg><span>Compare stats, countries and routes in common.</span></li><li><svg class="tick" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5 10 17l9-10"/></svg><span>Get takeoff and landing alerts for their flights with Altitude.</span></li></ul>
+        <p class="home-share-link"><span>Invite anyone with your link</span><code>climblog.co/u/you</code></p>
       </div>
-      <div class="home-friends-visual home-visual">
-        <div class="home-device feed-phone"><img src="/assets/img/screens/friends-420.webp" srcset="/assets/img/screens/friends-420.webp 420w, /assets/img/screens/friends-840.webp 840w" sizes="(max-width: 600px) 45vw, 205px" width="840" height="1827" alt="Friend Flight Feed listing friends’ upcoming journeys and alert buttons" loading="lazy" decoding="async" /></div>
-        <div class="home-device comparison-tablet"><img src="/assets/img/screens/comparison-420.webp" srcset="/assets/img/screens/comparison-420.webp 420w, /assets/img/screens/comparison-840.webp 840w" sizes="(max-width: 600px) 60vw, 315px" width="840" height="1120" alt="Friend profile on a tablet comparing flight counts, distances, countries and shared routes" loading="lazy" decoding="async" /></div>
-        <figure class="home-notification">
-          <img src="/assets/img/screens/notifications-420.webp" srcset="/assets/img/screens/notifications-420.webp 420w, /assets/img/screens/notifications-840.webp 840w" sizes="(max-width: 600px) 45vw, 180px" width="840" height="1827" alt="Lock screen with ClimbLog alerts, including a friend landing in Reykjavik" loading="lazy" decoding="async" />
-          <figcaption>Example arrival alerts</figcaption>
-        </figure>
+      <div class="friends-devices">
+        <img class="device friends-a" src="/assets/img/devices/friend-profile-480.webp" srcset="/assets/img/devices/friend-profile-480.webp 480w, /assets/img/devices/friend-profile-960.webp 960w" sizes="(max-width: 860px) 44vw, 250px" width="480" height="1014" alt="A friend's ClimbLog profile showing their next flight from Boston to Reykjavik, 86 flights, 9 countries and a flight map" loading="lazy" decoding="async" />
+        <img class="device friends-b" src="/assets/img/devices/lock-480.webp" srcset="/assets/img/devices/lock-480.webp 480w, /assets/img/devices/lock-960.webp 960w" sizes="(max-width: 860px) 44vw, 250px" width="480" height="1014" alt="iPhone lock screen with ClimbLog alerts: a flight landing in Los Angeles soon, Hannah Weber landed in Reykjavik, Emily Carter took off from Atlanta" loading="lazy" decoding="async" />
       </div>
     </div>
   </section>
 
+  <!-- Passport -->
   <section id="passport" class="section ctx-passport home-passport" aria-labelledby="passport-heading">
     <div class="container home-split">
       <div class="home-copy">
+        <p class="home-eyebrow">Flight Passport</p>
         <h2 id="passport-heading">A travel identity worth sharing</h2>
-        <p class="lede">Your Flight Passport brings your route map, countries visited and favorite flight stats together in a personal, shareable card.</p>
-        <p class="home-passport-note">Choose a light or dark Passport theme, filter by year, then share your travel story.</p>
+        <p class="lede">Your route map, flags and best numbers on one card. Pick a light or dark theme, filter by year, and share it anywhere.</p>
       </div>
-      <div class="home-passport-visual">
-        <figure>
-          <div class="home-device"><img src="/assets/img/screens/passport-light-phone-420.webp" srcset="/assets/img/screens/passport-light-phone-420.webp 420w, /assets/img/screens/passport-light-phone-840.webp 840w" sizes="(max-width: 520px) 45vw, (max-width: 800px) 250px, 240px" width="840" height="1826" alt="ClimbLog Flight Passport in light theme, showing a world route map, countries and flight statistics" loading="lazy" decoding="async" /></div>
-          <figcaption>Light theme</figcaption>
-        </figure>
-        <figure>
-          <div class="home-device"><img src="/assets/img/screens/passport-dark-420.webp" srcset="/assets/img/screens/passport-dark-420.webp 420w, /assets/img/screens/passport-dark-840.webp 840w" sizes="(max-width: 520px) 45vw, (max-width: 800px) 250px, 240px" width="840" height="1826" alt="The same ClimbLog Flight Passport in dark indigo theme with gold route lines" loading="lazy" decoding="async" /></div>
-          <figcaption>Dark theme</figcaption>
-        </figure>
+      <div class="passport-devices">
+        <img class="device passport-a" src="/assets/img/devices/passport-light-480.webp" srcset="/assets/img/devices/passport-light-480.webp 480w, /assets/img/devices/passport-light-960.webp 960w" sizes="(max-width: 860px) 44vw, 250px" width="480" height="1014" alt="Flight Passport in the light theme: a world map with coral routes, country flags and stats such as 159 flights and 12 countries" loading="lazy" decoding="async" />
+        <img class="device passport-b" src="/assets/img/devices/passport-dark-480.webp" srcset="/assets/img/devices/passport-dark-480.webp 480w, /assets/img/devices/passport-dark-960.webp 960w" sizes="(max-width: 860px) 44vw, 250px" width="480" height="1014" alt="The same Flight Passport in the dark indigo theme with gold routes" loading="lazy" decoding="async" />
       </div>
     </div>
   </section>
 
+  <!-- Atlas -->
   <section id="atlas" class="section home-atlas" aria-labelledby="atlas-heading">
     <div class="container">
       <header class="home-section-heading">
-        <h2 id="atlas-heading">Explore Airline Atlas</h2>
-        <p class="lede">300+ airlines, from today's carriers to icons of the Jet Age. Follow the history, fleets, alliances and connections behind the airlines you fly.</p>
+        <p class="home-eyebrow">Airline Atlas</p>
+        <h2 id="atlas-heading">Meet the airlines you fly</h2>
+        <p class="lede">More than 300 airline profiles, from today's carriers to icons of the Jet Age. Hubs, fleets and the stories behind the names.</p>
       </header>
-      <div class="home-atlas-grid">
-        <article class="card home-atlas-card"><p class="home-kicker">Active carrier</p><h3>Delta Air Lines</h3><p>Its story began with a crop-dusting company founded in 1925.</p></article>
-        <article class="card home-atlas-card"><p class="home-kicker">Active carrier</p><h3>United Airlines</h3><p>In 1930, registered nurse Ellen Church helped introduce the flight-attendant role in the United States.</p></article>
-        <article class="card home-atlas-card"><p class="home-kicker">Historical carrier</p><h3>Pan American World Airways</h3><p>Helped usher in the jumbo-jet era with the first scheduled Boeing 747 service in 1970.</p></article>
+      <div class="atlas-grid">
+        <article class="atlas-card atlas-feature">
+          <p class="atlas-era">Icon of the Jet Age</p>
+          <h3>Pan American World Airways</h3>
+          <p class="atlas-codes">PA · PAA · Callsign CLIPPER</p>
+          <p class="atlas-banner"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7.5v5.5M12 16.5v.01" stroke-linecap="round"/></svg><span><b>Defunct</b>Ceased operations Dec 4, 1991</span></p>
+          <dl class="atlas-strip">
+            <div><dt>Main hub</dt><dd>MIA</dd><dd class="atlas-sub">Miami</dd></div>
+            <div><dt>Founded</dt><dd>1927</dd><dd class="atlas-sub">until 1991</dd></div>
+            <div><dt>Peak fleet</dt><dd>226</dd><dd class="atlas-sub">in 1968</dd></div>
+          </dl>
+          <p class="atlas-about">Pan Am helped create the jumbo-jet age. Working with Boeing, it became the first airline to put the Boeing 747 into scheduled service, in January 1970.</p>
+        </article>
+        <article class="atlas-card">
+            <p class="atlas-status atlas-status-flying">Flying since 1919</p>
+            <h3>KLM Royal Dutch Airlines</h3>
+            <p class="atlas-codes">KL · KLM</p>
+            <dl class="atlas-facts"><div><dt>Main hub</dt><dd>AMS</dd></div><div><dt>Fleet</dt><dd>122 aircraft</dd></div></dl>
+            <p class="atlas-fact">The oldest airline still flying under its original name. Its first scheduled service linked London and Amsterdam in May 1920.</p>
+          </article><article class="atlas-card">
+            <p class="atlas-status atlas-status-defunct">Flew 1930 to 2001</p>
+            <h3>Trans World Airlines</h3>
+            <p class="atlas-codes">TW · TWA</p>
+            <dl class="atlas-facts"><div><dt>Main hub</dt><dd>STL</dd></div><div><dt>Fleet</dt><dd>225 at peak, 1986</dd></div></dl>
+            <p class="atlas-fact">Spent two decades under Howard Hughes, and was the first airline to brew fresh coffee in flight.</p>
+          </article><article class="atlas-card">
+            <p class="atlas-status atlas-status-defunct">Flew 1928 to 1982</p>
+            <h3>Braniff International Airways</h3>
+            <p class="atlas-codes">BN · BNF</p>
+            <dl class="atlas-facts"><div><dt>Main hub</dt><dd>DFW</dd></div><div><dt>Fleet</dt><dd>115 at peak, 1971</dd></div></dl>
+            <p class="atlas-fact">In 1975 sculptor Alexander Calder used a Braniff DC-8 as the canvas for Flying Colors.</p>
+          </article><article class="atlas-card">
+            <p class="atlas-status atlas-status-flying">Flying since 1967</p>
+            <h3>Southwest Airlines</h3>
+            <p class="atlas-codes">WN · SWA</p>
+            <dl class="atlas-facts"><div><dt>Main hub</dt><dd>DAL</dd></div><div><dt>Fleet</dt><dd>803 aircraft</dd></div></dl>
+            <p class="atlas-fact">First flew from Dallas Love Field in June 1971 with three Boeing 737-200s, and still flies only the 737.</p>
+          </article>
       </div>
-      <p class="home-atlas-access"><strong>Seven profiles included, plus your three most-flown airlines.</strong> Altitude unlocks the full Atlas.</p>
+      <p class="atlas-access"><strong>Free:</strong> seven featured airlines plus your three most-flown. <span class="altitude-chip">Altitude</span> unlocks every profile.</p>
     </div>
   </section>
 
+  <!-- Tools -->
   <section class="section home-tools" aria-labelledby="tools-heading">
     <div class="container">
-      <header class="home-section-heading"><h2 id="tools-heading">Travel essentials</h2><p class="lede">Bring your history with you and keep the details of future trips organized.</p></header>
-      <div class="home-tools-grid">
-        <article class="card home-tool">
-          <h3>Bring your flight history</h3><p>Import CSV exports from seven supported flight log apps, subject to your plan's flight limit.</p>
-          <ul class="home-import-list"><li>Flighty</li><li>myFlightRadar24</li><li>byAir</li><li>App in the Air</li><li>OpenFlights</li><li>FlightMemory</li><li>JetLovers</li></ul>
+      <header class="home-section-heading">
+        <p class="home-eyebrow">Travel tools</p>
+        <h2 id="tools-heading">Bring your history. Plan what's next.</h2>
+      </header>
+      <div class="tools-grid">
+        <article class="tool">
+          <div class="tool-icon" aria-hidden="true"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12M7 10l5 5 5-5M5 21h14"/></svg></div>
+          <h3>Import from other apps</h3>
+          <p>Bring a CSV export from the app you use today and your history lands on your map.</p>
+          <ul class="import-list"><li>Flighty</li><li>myFlightRadar24</li><li>byAir</li><li>App in the Air</li><li>OpenFlights</li><li>FlightMemory</li><li>JetLovers</li></ul>
         </article>
-        <article class="card home-tool"><p class="home-premium">Altitude</p><h3>Calendar auto-import</h3><p>Automatically find upcoming flights in your device calendar and add them to ClimbLog with your permission.</p></article>
-        <article class="card home-tool"><h3>Travel Vault</h3><p>Keep track of passport and visa expiry dates. ClimbLog stores only the document type, country and expiry date.</p><p><span class="home-premium">Altitude</span> adds expiry reminders.</p></article>
+        <article class="tool">
+          <div class="tool-icon" aria-hidden="true"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="16" rx="3"/><path d="M3 10h18M8 3v4M16 3v4M9 15l2 2 4-4"/></svg></div>
+          <h3>Calendar auto-add <span class="altitude-chip">Altitude</span></h3>
+          <p>With your permission, ClimbLog spots flights in your calendar and adds them for you.</p>
+        </article>
+        <article class="tool">
+          <div class="tool-icon" aria-hidden="true"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3 4 6v6c0 4.5 3.4 8.3 8 9 4.6-.7 8-4.5 8-9V6z"/><path d="M9 12l2 2 4-4"/></svg></div>
+          <h3>Travel Vault</h3>
+          <p>Track when passports and visas expire. ClimbLog keeps only the document type, country and expiry date, never numbers or scans. <span class="altitude-chip">Altitude</span> adds reminders.</p>
+        </article>
       </div>
     </div>
   </section>
 
+  <!-- Altitude -->
   <section id="altitude" class="section ctx-altitude home-altitude" aria-labelledby="altitude-heading">
     <div class="container">
-      <header class="home-section-heading"><h2 id="altitude-heading">Go further with Altitude</h2><p class="lede">Start with Member and upgrade when you want unlimited logging, automatic tools and flight alerts.</p></header>
-      <div class="home-plans">
-        <article class="home-plan home-member ctx-charcoal">
-          <h3>Member</h3><p class="home-plan-summary">Free for your first 25 flights</p>
-          <ul class="home-checklist"><li>Flight logging and CSV import within your 25-flight allowance</li><li>Live flight status in the app</li><li>Friends, flight feed and comparisons</li><li>Route map, flight stats and percentile ranking</li><li>Flight Passport and Travel Vault</li><li>Seven Airline Atlas profiles and your three most-flown airlines</li></ul>
+      <header class="home-center-heading">
+        <p class="home-eyebrow">ClimbLog Altitude</p>
+        <h2 id="altitude-heading">Go further with Altitude</h2>
+        <p class="lede">ClimbLog is free for your first 25 flights. Altitude is an optional subscription for frequent flyers and the people who follow them.</p>
+      </header>
+      <div class="plans">
+        <article class="plan">
+          <h3>Member</h3>
+          <p class="plan-summary">Free</p>
+          <ul class="home-checklist"><li><svg class="tick" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5 10 17l9-10"/></svg><span>Your first 25 flights, logged or imported</span></li><li><svg class="tick" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5 10 17l9-10"/></svg><span>Live flight status in the app</span></li><li><svg class="tick" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5 10 17l9-10"/></svg><span>Friends, Flight Feed and comparisons</span></li><li><svg class="tick" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5 10 17l9-10"/></svg><span>Globe, stats and your percentile</span></li><li><svg class="tick" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5 10 17l9-10"/></svg><span>Flight Passport and Travel Vault</span></li><li><svg class="tick" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5 10 17l9-10"/></svg><span>Seven Airline Atlas profiles, plus your three most-flown</span></li></ul>
         </article>
-        <article class="home-plan home-plan-premium">
-          <h3>Altitude</h3><p class="home-plan-summary">Everything in Member, plus</p>
-          <ul class="home-checklist"><li>Unlimited flight logging</li><li>Push alerts for your flights, including delays, gates and landings</li><li>Push alerts for friends' flights</li><li>Disruption stats for cancellations and diversions</li><li>Travel Vault expiry reminders</li><li>Full Airline Atlas access</li><li>Automatic flight import from your calendar</li><li>Additional app icons and avatars</li></ul>
-          <p>Support independent development.</p>
+        <article class="plan plan-altitude">
+          <h3>Altitude</h3>
+          <p class="plan-summary">Everything in Member, plus</p>
+          <ul class="home-checklist"><li><svg class="tick" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5 10 17l9-10"/></svg><span>Unlimited flight logging</span></li><li><svg class="tick" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5 10 17l9-10"/></svg><span>Push alerts for your flights: delays, gates and landings</span></li><li><svg class="tick" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5 10 17l9-10"/></svg><span>Push alerts for friends' flights</span></li><li><svg class="tick" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5 10 17l9-10"/></svg><span>Calendar auto-add</span></li><li><svg class="tick" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5 10 17l9-10"/></svg><span>Travel Vault expiry reminders</span></li><li><svg class="tick" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5 10 17l9-10"/></svg><span>The full Airline Atlas</span></li><li><svg class="tick" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5 10 17l9-10"/></svg><span>Disruption stats for cancellations and diversions</span></li><li><svg class="tick" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5 10 17l9-10"/></svg><span>Extra app icons and avatars</span></li></ul>
+          <p class="plan-note">And you support independent development.</p>
         </article>
       </div>
-      <p class="home-altitude-note">Altitude is an optional subscription, available in the app. Both plans are ad-free.</p>
+      <p class="plans-footnote">Both plans are ad-free. Subscribe in the app.</p>
     </div>
   </section>
 
+  <!-- Privacy -->
   <section class="section home-privacy" aria-labelledby="privacy-heading">
     <div class="container">
-      <header class="home-section-heading"><h2 id="privacy-heading">Your travels, your privacy</h2><p class="lede">Stay in control of your account and what you share.</p></header>
-      <div class="home-privacy-grid">
-        <article><h3>Lock your app</h3><p>Use Face ID or Touch ID on supported devices.</p></article>
-        <article><h3>Choose what friends see</h3><p>Control access to your flight map and upcoming trips.</p></article>
-        <article><h3>Manage your data</h3><p>Delete your account and associated app data from within ClimbLog.</p></article>
-        <article><h3>No ads, ever</h3><p>Every account gets an ad-free experience.</p></article>
+      <header class="home-section-heading">
+        <p class="home-eyebrow">Privacy</p>
+        <h2 id="privacy-heading">Your travels stay yours</h2>
+      </header>
+      <div class="privacy-grid">
+        <article><h3>Lock the app</h3><p>Require Face ID, Touch ID or your fingerprint to open ClimbLog.</p></article>
+        <article><h3>Choose what friends see</h3><p>Decide whether friends see your map and upcoming flights. Nobody else ever does.</p></article>
+        <article><h3>Delete anytime</h3><p>Delete your account in the app, and your profile, flights and documents go with it.</p></article>
+        <article><h3>No ads, ever</h3><p>On every plan. Ads are one of the reasons we built ClimbLog.</p></article>
       </div>
-      <p class="home-privacy-link"><a href="/privacy.html">Read our Privacy Policy</a> <span aria-hidden="true">·</span> <a href="/delete-account.html">Account deletion</a></p>
+      <p class="privacy-links"><a href="/privacy.html">Privacy Policy</a><span aria-hidden="true">·</span><a href="/delete-account.html">Delete your account</a></p>
     </div>
   </section>
 
+  <!-- FAQ -->
   <section class="section home-faq" aria-labelledby="faq-heading">
-    <div class="container home-split home-faq-layout">
-      <div><h2 id="faq-heading">Frequently asked questions</h2><p class="lede">Have another question? <a href="/support.html">Get in touch.</a></p></div>
+    <div class="container home-faq-layout">
+      <div>
+        <h2 id="faq-heading">Questions</h2>
+        <p class="lede">Something else? <a href="/support.html">Visit Support.</a></p>
+      </div>
       <div class="faq">
-        <details class="faq-item"><summary>Is ClimbLog free?</summary><p>Yes. ClimbLog is free to download and includes your first 25 flight logs. Altitude adds unlimited logging and other features. An account is required.</p></details>
-        <details class="faq-item"><summary>Can I import my existing flights?</summary><p>Yes. You can import CSV exports from the seven supported services listed above. The Member flight limit applies to imported flights.</p></details>
-        <details class="faq-item"><summary>Do I need Altitude to see live flight information?</summary><p>You can see live flight status and changes in the app on either plan. Push notifications for your flights and your friends' flights require Altitude.</p></details>
-        <details class="faq-item"><summary>Who can see my flights?</summary><p>You choose whether friends can see your flight map and upcoming flights. People outside your friends list cannot see those details.</p></details>
-        <details class="faq-item"><summary>Does Travel Vault store passport numbers?</summary><p>Travel Vault stores document type, country and expiry date. It does not store document numbers or scans.</p></details>
-        <details class="faq-item"><summary>Where can I download ClimbLog?</summary><p>ClimbLog is designed for iOS and Android. See the store buttons below for availability.</p></details>
+        <details class="faq-item"><summary>Is ClimbLog free?</summary><p>Yes. ClimbLog is free to download and free for your first 25 flights. Altitude adds unlimited logging and the extras above. You need an account to use the app.</p></details>
+        <details class="faq-item"><summary>Can I import my existing flights?</summary><p>Yes. Import a CSV export from Flighty, myFlightRadar24, byAir, App in the Air, OpenFlights, FlightMemory or JetLovers. The 25-flight limit applies to imported flights on the free plan.</p></details>
+        <details class="faq-item"><summary>Do I need Altitude for live flight information?</summary><p>No. Live status and changes show in the app on every plan. Push notifications for your flights and your friends' flights need Altitude.</p></details>
+        <details class="faq-item"><summary>Who can see my flights?</summary><p>Only your friends, and only what you choose to share. People who aren't your friends never see your map or upcoming flights.</p></details>
+        <details class="faq-item"><summary>Does Travel Vault store my passport number?</summary><p>No. It stores only the document type, country and expiry date. Never document numbers or scans.</p></details>
+        <details class="faq-item"><summary>Which phones does ClimbLog work on?</summary><p>iPhone and Android, with your history synced across both.</p></details>
       </div>
     </div>
   </section>
 
+  <!-- CTA -->
   <section id="get" class="section ctx-charcoal home-cta" aria-labelledby="get-heading">
     <div class="container">
       <h2 id="get-heading">Start building your flight history</h2>
-      <p class="lede">Every route, every arrival, every journey. Bring your travels together with ClimbLog.</p>
+      <p class="lede">Every route, every arrival, every trip with the people you love.</p>
       <div class="btn-row home-downloads">
           <a class="btn btn-primary store-btn" data-store="ios" data-store-label="Download on the">
-            <svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M18.71 19.5c-.83 1.24-1.71 2.45-3.05 2.47-1.34.03-1.77-.79-3.29-.79-1.53 0-2 .77-3.27.82-1.31.05-2.3-1.32-3.14-2.53C4.25 17 2.94 12.45 4.7 9.39c.87-1.52 2.43-2.48 4.12-2.51 1.28-.02 2.5.87 3.29.87.78 0 2.26-1.07 3.8-.91.65.03 2.47.26 3.64 1.98-.09.06-2.17 1.28-2.15 3.81.03 3.02 2.65 4.03 2.68 4.04-.03.07-.42 1.44-1.38 2.83M13 3.5c.73-.83 1.94-1.46 2.94-1.5.13 1.17-.34 2.35-1.04 3.19-.69.85-1.83 1.51-2.95 1.42-.15-1.15.41-2.35 1.05-3.11z"/></svg>
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M16.37 12.62c-.02-2.33 1.9-3.45 1.99-3.5-1.08-1.58-2.77-1.8-3.37-1.82-1.43-.15-2.8.84-3.53.84-.73 0-1.85-.82-3.04-.8-1.56.02-3 .91-3.81 2.31-1.62 2.82-.41 7 1.17 9.29.77 1.12 1.69 2.38 2.9 2.33 1.16-.05 1.6-.75 3.01-.75 1.4 0 1.8.75 3.03.73 1.25-.02 2.04-1.14 2.81-2.27.88-1.3 1.25-2.56 1.27-2.62-.03-.01-2.43-.93-2.45-3.7zM14.06 5.77c.64-.78 1.07-1.85.95-2.93-.92.04-2.04.61-2.7 1.39-.59.69-1.11 1.79-.97 2.85 1.03.08 2.07-.52 2.72-1.31z"/></svg>
             <span><small data-store-note>Coming soon to</small><b>App Store</b></span>
           </a>
           <a class="btn btn-ghost store-btn" data-store="android" data-store-label="Get it on">
-            <svg width="22" height="22" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M1.337.924a1.486 1.486 0 0 0-.112.568v21.017c0 .217.045.419.124.6l11.155-11.087L1.337.924z"/><path fill="currentColor" d="M13.544 10.989l3.258-3.238L3.45.195a1.466 1.466 0 0 0-.946-.179l11.04 10.973z"/><path fill="currentColor" d="M22.018 13.298l-3.919 2.218-3.515-3.493 3.543-3.521 3.891 2.202a1.49 1.49 0 0 1 0 2.594z"/><path fill="currentColor" d="M13.544 13.056l-11 10.933c.298.036.612-.016.906-.183l13.324-7.54-3.23-3.21z"/></svg>
+            <svg width="17" height="17" viewBox="0 0 24 24" aria-hidden="true"><path fill="#34A853" d="M3.6 1.8 13.4 12 3.6 22.2c-.4-.2-.6-.6-.6-1.1V2.9c0-.5.2-.9.6-1.1z"/><path fill="#FBBC04" d="m16.8 8.6-3.4 3.4 3.4 3.4 3.9-2.2c.8-.5.8-1.7 0-2.2z"/><path fill="#4285F4" d="M3.6 1.8c.3-.2.8-.2 1.2 0l12 6.8-3.4 3.4z"/><path fill="#EA4335" d="m13.4 12 3.4 3.4-12 6.8c-.4.2-.9.2-1.2 0z"/></svg>
             <span><small data-store-note>Coming soon to</small><b>Google Play</b></span>
           </a>
         </div>
