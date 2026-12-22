@@ -375,6 +375,9 @@ h2 + p,
   .js [data-reveal] { opacity: 1; transform: none; transition: none; }
 }
 
+/* In-page anchors (nav links to /#features etc.) land below the sticky bar. */
+section[id], [id].anchor { scroll-margin-top: calc(var(--cl-nav-height) + var(--cl-space)); }
+
 /* ---- FAQ (shared: support page, homepage) ------------------------------
    Native <details>/<summary>, so it works without JS and with a keyboard.
    Markup: <div class="faq"><details class="faq-item"><summary>Q</summary>
