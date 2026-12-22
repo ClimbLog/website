@@ -88,7 +88,8 @@
 .home-notification figcaption { color: var(--text-secondary); font-size: var(--cl-text-sm); padding: var(--cl-space-xs) var(--cl-space-sm); }
 .home-passport { background: var(--cl-passport-gradient); }
 .home-passport-note { margin-top: var(--cl-space-lg); color: var(--text-secondary); }
-.home-passport-visual { margin: 0; max-width: 480px; width: 100%; justify-self: center; }
+.home-passport-visual { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--cl-space-md); max-width: 520px; width: 100%; justify-self: center; }
+.home-passport-visual figure { margin: 0; min-width: 0; }
 .home-passport-visual figcaption { font-size: var(--cl-text-sm); color: var(--text-secondary); margin-top: var(--cl-space-sm); text-align: center; }
 .home-atlas-grid, .home-tools-grid { display: grid; grid-template-columns: repeat(3, minmax(0,1fr)); gap: var(--cl-space-lg); }
 .home-atlas-card { display: flex; flex-direction: column; border-top: 3px solid var(--accent); }
