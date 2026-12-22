@@ -47,7 +47,7 @@
 </script>
 <!-- /@partial head-theme -->
 
-  <link rel="stylesheet" href="/assets/css/home.css" />
+  <link rel="stylesheet" href="/assets/css/home.css?v=3" />
 </head>
 <body>
 
@@ -93,7 +93,7 @@
       <div class="home-hero-copy">
         <p class="home-eyebrow">The flight log with friends built in</p>
         <h1 id="hero-heading">Your flights,<br /><span>logged and shared</span></h1>
-        <p class="lede">Keep every flight in one place, watch your map grow, and see when the people you love have landed.</p>
+        <p class="lede">Keep every flight in one place, watch your map grow, and know when the people you love have landed.</p>
         <div class="btn-row home-downloads">
           <a class="btn btn-primary store-btn" data-store="ios" data-store-label="Download on the">
             <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M16.37 12.62c-.02-2.33 1.9-3.45 1.99-3.5-1.08-1.58-2.77-1.8-3.37-1.82-1.43-.15-2.8.84-3.53.84-.73 0-1.85-.82-3.04-.8-1.56.02-3 .91-3.81 2.31-1.62 2.82-.41 7 1.17 9.29.77 1.12 1.69 2.38 2.9 2.33 1.16-.05 1.6-.75 3.01-.75 1.4 0 1.8.75 3.03.73 1.25-.02 2.04-1.14 2.81-2.27.88-1.3 1.25-2.56 1.27-2.62-.03-.01-2.43-.93-2.45-3.7zM14.06 5.77c.64-.78 1.07-1.85.95-2.93-.92.04-2.04.61-2.7 1.39-.59.69-1.11 1.79-.97 2.85 1.03.08 2.07-.52 2.72-1.31z"/></svg>
@@ -104,11 +104,10 @@
             <span><small data-store-note>Coming soon to</small><b>Google Play</b></span>
           </a>
         </div>
-        <p class="home-hero-note">Free for your first 25 flights. No ads, ever.</p>
       </div>
       <div class="hero-devices" aria-label="ClimbLog on iPhone">
-        <img class="device hero-back" src="/assets/img/devices/feed-480.webp" srcset="/assets/img/devices/feed-480.webp 480w, /assets/img/devices/feed-960.webp 960w" sizes="(max-width: 860px) 46vw, 250px" width="480" height="1014" alt="ClimbLog Flight Feed listing friends' upcoming flights, such as Denver to Jackson and Seattle to Incheon" loading="lazy" decoding="async" />
-        <img class="device hero-front" src="/assets/img/devices/detail-480.webp" srcset="/assets/img/devices/detail-480.webp 480w, /assets/img/devices/detail-960.webp 960w" sizes="(max-width: 860px) 52vw, 290px" width="480" height="1014" alt="ClimbLog flight detail for British Airways 113 from London Heathrow to New York JFK, arrived on time, with gates, terminals and a route map" fetchpriority="high" decoding="async" />
+        <img class="device hero-a" src="/assets/img/devices/detail-480.webp" srcset="/assets/img/devices/detail-480.webp 480w, /assets/img/devices/detail-960.webp 960w" sizes="(max-width: 860px) 44vw, 300px" width="480" height="1014" alt="ClimbLog flight detail for British Airways 113 from London Heathrow to New York JFK, arrived on time, with gates, terminals and a route map" fetchpriority="high" decoding="async" />
+        <img class="device hero-b" src="/assets/img/devices/feed-480.webp" srcset="/assets/img/devices/feed-480.webp 480w, /assets/img/devices/feed-960.webp 960w" sizes="(max-width: 860px) 44vw, 300px" width="480" height="1014" alt="ClimbLog Flight Feed listing friends' upcoming flights, such as Denver to Jackson and Seattle to Incheon" loading="lazy" decoding="async" />
       </div>
     </div>
   </section>
@@ -162,7 +161,7 @@
 
   <!-- Friends -->
   <section id="friends" class="section home-friends" aria-labelledby="friends-heading">
-    <div class="container home-split">
+    <div class="container home-split home-split-wide">
       <div class="home-copy">
         <p class="home-eyebrow">Friends</p>
         <h2 id="friends-heading">Flying is better when someone knows you landed</h2>
@@ -171,74 +170,58 @@
         <p class="home-share-link"><span>Invite anyone with your link</span><code>climblog.co/u/you</code></p>
       </div>
       <div class="friends-devices">
-        <img class="device friends-a" src="/assets/img/devices/friend-profile-480.webp" srcset="/assets/img/devices/friend-profile-480.webp 480w, /assets/img/devices/friend-profile-960.webp 960w" sizes="(max-width: 860px) 44vw, 250px" width="480" height="1014" alt="A friend's ClimbLog profile showing their next flight from Boston to Reykjavik, 86 flights, 9 countries and a flight map" loading="lazy" decoding="async" />
-        <img class="device friends-b" src="/assets/img/devices/lock-480.webp" srcset="/assets/img/devices/lock-480.webp 480w, /assets/img/devices/lock-960.webp 960w" sizes="(max-width: 860px) 44vw, 250px" width="480" height="1014" alt="iPhone lock screen with ClimbLog alerts: a flight landing in Los Angeles soon, Hannah Weber landed in Reykjavik, Emily Carter took off from Atlanta" loading="lazy" decoding="async" />
+        <img class="device friends-a" src="/assets/img/devices/friend-profile-480.webp" srcset="/assets/img/devices/friend-profile-480.webp 480w, /assets/img/devices/friend-profile-960.webp 960w" sizes="(max-width: 860px) 44vw, 340px" width="480" height="1014" alt="A friend's ClimbLog profile showing their next flight from Boston to Reykjavik, 86 flights, 9 countries and a flight map" loading="lazy" decoding="async" />
+        <img class="device friends-b" src="/assets/img/devices/lock-480.webp" srcset="/assets/img/devices/lock-480.webp 480w, /assets/img/devices/lock-960.webp 960w" sizes="(max-width: 860px) 44vw, 340px" width="480" height="1014" alt="iPhone lock screen with ClimbLog alerts: a flight landing in Los Angeles soon, Hannah Weber landed in Reykjavik, Emily Carter took off from Atlanta" loading="lazy" decoding="async" />
       </div>
     </div>
   </section>
 
   <!-- Passport -->
   <section id="passport" class="section ctx-passport home-passport" aria-labelledby="passport-heading">
-    <div class="container home-split">
+    <div class="container home-split home-split-wide">
       <div class="home-copy">
         <p class="home-eyebrow">Flight Passport</p>
         <h2 id="passport-heading">A travel identity worth sharing</h2>
         <p class="lede">Your route map, flags and best numbers on one card. Pick a light or dark theme, filter by year, and share it anywhere.</p>
       </div>
       <div class="passport-devices">
-        <img class="device passport-a" src="/assets/img/devices/passport-light-480.webp" srcset="/assets/img/devices/passport-light-480.webp 480w, /assets/img/devices/passport-light-960.webp 960w" sizes="(max-width: 860px) 44vw, 250px" width="480" height="1014" alt="Flight Passport in the light theme: a world map with coral routes, country flags and stats such as 159 flights and 12 countries" loading="lazy" decoding="async" />
-        <img class="device passport-b" src="/assets/img/devices/passport-dark-480.webp" srcset="/assets/img/devices/passport-dark-480.webp 480w, /assets/img/devices/passport-dark-960.webp 960w" sizes="(max-width: 860px) 44vw, 250px" width="480" height="1014" alt="The same Flight Passport in the dark indigo theme with gold routes" loading="lazy" decoding="async" />
+        <img class="device passport-a" src="/assets/img/devices/passport-light-480.webp" srcset="/assets/img/devices/passport-light-480.webp 480w, /assets/img/devices/passport-light-960.webp 960w" sizes="(max-width: 860px) 44vw, 340px" width="480" height="1014" alt="Flight Passport in the light theme: a world map with coral routes, country flags and stats such as 159 flights and 12 countries" loading="lazy" decoding="async" />
+        <img class="device passport-b" src="/assets/img/devices/passport-dark-480.webp" srcset="/assets/img/devices/passport-dark-480.webp 480w, /assets/img/devices/passport-dark-960.webp 960w" sizes="(max-width: 860px) 44vw, 340px" width="480" height="1014" alt="The same Flight Passport in the dark indigo theme with gold routes" loading="lazy" decoding="async" />
       </div>
     </div>
   </section>
 
   <!-- Atlas -->
   <section id="atlas" class="section home-atlas" aria-labelledby="atlas-heading">
-    <div class="container">
-      <header class="home-section-heading">
+    <div class="container atlas-layout">
+      <div class="home-copy">
         <p class="home-eyebrow">Airline Atlas</p>
-        <h2 id="atlas-heading">Meet the airlines you fly</h2>
-        <p class="lede">More than 300 airline profiles, from today's carriers to icons of the Jet Age. Hubs, fleets and the stories behind the names.</p>
-      </header>
-      <div class="atlas-grid">
-        <article class="atlas-card atlas-feature">
-          <p class="atlas-era">Icon of the Jet Age</p>
-          <h3>Pan American World Airways</h3>
-          <p class="atlas-codes">PA · PAA · Callsign CLIPPER</p>
-          <dl class="atlas-strip">
-            <div><dt>Main hub</dt><dd>MIA</dd><dd class="atlas-sub">Miami</dd></div>
-            <div><dt>Founded</dt><dd>1927</dd><dd class="atlas-sub">until 1991</dd></div>
-            <div><dt>Peak fleet</dt><dd>226</dd><dd class="atlas-sub">in 1968</dd></div>
-          </dl>
-          <p class="atlas-about">Pan Am helped create the jumbo-jet age. Working with Boeing, it became the first airline to put the Boeing 747 into scheduled service, in January 1970.</p>
-        </article>
-        <article class="atlas-card">
-            <p class="atlas-status atlas-status-flying">Flying since 1919</p>
-            <h3>KLM Royal Dutch Airlines</h3>
-            <p class="atlas-codes">KL · KLM</p>
-            <dl class="atlas-facts"><div><dt>Main hub</dt><dd>AMS</dd></div><div><dt>Fleet</dt><dd>122 aircraft</dd></div></dl>
-            <p class="atlas-fact">The oldest airline still flying under its original name. Its first scheduled service linked London and Amsterdam in May 1920.</p>
-          </article><article class="atlas-card">
-            <p class="atlas-status atlas-status-defunct">Flew 1930 to 2001</p>
-            <h3>Trans World Airlines</h3>
-            <p class="atlas-codes">TW · TWA</p>
-            <dl class="atlas-facts"><div><dt>Main hub</dt><dd>STL</dd></div><div><dt>Fleet</dt><dd>225 at peak, 1986</dd></div></dl>
-            <p class="atlas-fact">Spent two decades under Howard Hughes, and was the first airline to brew fresh coffee in flight.</p>
-          </article><article class="atlas-card">
-            <p class="atlas-status atlas-status-defunct">Flew 1928 to 1982</p>
-            <h3>Braniff International Airways</h3>
-            <p class="atlas-codes">BN · BNF</p>
-            <dl class="atlas-facts"><div><dt>Main hub</dt><dd>DFW</dd></div><div><dt>Fleet</dt><dd>115 at peak, 1971</dd></div></dl>
-            <p class="atlas-fact">In 1975 sculptor Alexander Calder used a Braniff DC-8 as the canvas for Flying Colors.</p>
-          </article><article class="atlas-card">
-            <p class="atlas-status atlas-status-flying">Flying since 1967</p>
-            <h3>Southwest Airlines</h3>
-            <p class="atlas-codes">WN · SWA</p>
-            <dl class="atlas-facts"><div><dt>Main hub</dt><dd>DAL</dd></div><div><dt>Fleet</dt><dd>803 aircraft</dd></div></dl>
-            <p class="atlas-fact">First flew from Dallas Love Field in June 1971 with three Boeing 737-200s, and still flies only the 737.</p>
-          </article>
+        <h2 id="atlas-heading">From Pan Am to the airline you flew last week</h2>
+        <p class="lede">Every airline you fly gets a profile with its story, hubs, fleet and callsign. So do the legends that no longer fly.</p>
+        <dl class="atlas-counts">
+          <div><dt>Airline profiles</dt><dd>321</dd></div>
+          <div><dt>Legends of the past</dt><dd>104</dd></div>
+        </dl>
       </div>
-      <p class="atlas-access"><strong>Free:</strong> seven featured airlines plus your three most-flown. <span class="altitude-chip">Altitude</span> unlocks every profile.</p>
+      <article class="atlas-ticket" aria-label="Sample profile: Pan American World Airways">
+        <header class="atlas-ticket-top">
+          <span class="atlas-ticket-label">Airline Atlas</span>
+          <span class="atlas-ticket-years">1927 &ndash; 1991</span>
+        </header>
+        <h3>Pan American<br />World Airways</h3>
+        <p class="atlas-ticket-callsign">Callsign <b>CLIPPER</b></p>
+        <p class="atlas-ticket-story">Pan Am helped create the jumbo-jet age. Working with Boeing, it became the first airline to put the Boeing 747 into scheduled service, in January 1970.</p>
+        <dl class="atlas-ticket-stats">
+          <div><dt>Main hub</dt><dd>MIA</dd></div>
+          <div><dt>Founded</dt><dd>1927</dd></div>
+          <div><dt>Peak fleet</dt><dd>226</dd></div>
+        </dl>
+        <div class="atlas-ticket-perf" aria-hidden="true"></div>
+      </article>
+    </div>
+    <div class="atlas-wall" aria-label="Some of the airlines in the Atlas">
+      <div class="marquee"><ul class="marquee-track"><li class="tag tag-legend"><b>Pan Am</b><span>1927&ndash;1991</span></li><li class="tag tag-legend"><b>TWA</b><span>1930&ndash;2001</span></li><li class="tag tag-legend"><b>Braniff</b><span>1928&ndash;1982</span></li><li class="tag tag-legend"><b>Eastern</b><span>1926&ndash;1991</span></li><li class="tag tag-legend"><b>Swissair</b><span>1931&ndash;2002</span></li><li class="tag tag-legend"><b>Sabena</b><span>1923&ndash;2001</span></li><li class="tag tag-legend"><b>BEA</b><span>1946&ndash;1974</span></li><li class="tag tag-legend"><b>Western</b><span>1925&ndash;1987</span></li><li class="tag tag-legend"><b>PSA</b><span>1949&ndash;1988</span></li><li class="tag tag-legend"><b>Laker Airways</b><span>1966&ndash;1982</span></li><li class="tag tag-legend"><b>Northwest</b><span>1926&ndash;2010</span></li><li class="tag tag-legend"><b>Continental</b><span>1934&ndash;2012</span></li><li class="tag tag-legend"><b>Mexicana</b><span>1921&ndash;2010</span></li></ul><ul class="marquee-track" aria-hidden="true"><li class="tag tag-legend"><b>Pan Am</b><span>1927&ndash;1991</span></li><li class="tag tag-legend"><b>TWA</b><span>1930&ndash;2001</span></li><li class="tag tag-legend"><b>Braniff</b><span>1928&ndash;1982</span></li><li class="tag tag-legend"><b>Eastern</b><span>1926&ndash;1991</span></li><li class="tag tag-legend"><b>Swissair</b><span>1931&ndash;2002</span></li><li class="tag tag-legend"><b>Sabena</b><span>1923&ndash;2001</span></li><li class="tag tag-legend"><b>BEA</b><span>1946&ndash;1974</span></li><li class="tag tag-legend"><b>Western</b><span>1925&ndash;1987</span></li><li class="tag tag-legend"><b>PSA</b><span>1949&ndash;1988</span></li><li class="tag tag-legend"><b>Laker Airways</b><span>1966&ndash;1982</span></li><li class="tag tag-legend"><b>Northwest</b><span>1926&ndash;2010</span></li><li class="tag tag-legend"><b>Continental</b><span>1934&ndash;2012</span></li><li class="tag tag-legend"><b>Mexicana</b><span>1921&ndash;2010</span></li></ul></div>
+      <div class="marquee marquee-rev"><ul class="marquee-track"><li class="tag"><b>KLM</b><span>since 1919</span></li><li class="tag"><b>Qantas</b><span>since 1920</span></li><li class="tag"><b>Delta</b><span>since 1925</span></li><li class="tag"><b>Hawaiian</b><span>since 1929</span></li><li class="tag"><b>Air France</b><span>since 1933</span></li><li class="tag"><b>Icelandair</b><span>since 1937</span></li><li class="tag"><b>Cathay Pacific</b><span>since 1946</span></li><li class="tag"><b>Japan Airlines</b><span>since 1951</span></li><li class="tag"><b>Southwest</b><span>since 1967</span></li><li class="tag"><b>Singapore Airlines</b><span>since 1972</span></li><li class="tag"><b>British Airways</b><span>since 1974</span></li><li class="tag"><b>Virgin Atlantic</b><span>since 1984</span></li><li class="tag"><b>Emirates</b><span>since 1985</span></li></ul><ul class="marquee-track" aria-hidden="true"><li class="tag"><b>KLM</b><span>since 1919</span></li><li class="tag"><b>Qantas</b><span>since 1920</span></li><li class="tag"><b>Delta</b><span>since 1925</span></li><li class="tag"><b>Hawaiian</b><span>since 1929</span></li><li class="tag"><b>Air France</b><span>since 1933</span></li><li class="tag"><b>Icelandair</b><span>since 1937</span></li><li class="tag"><b>Cathay Pacific</b><span>since 1946</span></li><li class="tag"><b>Japan Airlines</b><span>since 1951</span></li><li class="tag"><b>Southwest</b><span>since 1967</span></li><li class="tag"><b>Singapore Airlines</b><span>since 1972</span></li><li class="tag"><b>British Airways</b><span>since 1974</span></li><li class="tag"><b>Virgin Atlantic</b><span>since 1984</span></li><li class="tag"><b>Emirates</b><span>since 1985</span></li></ul></div>
     </div>
   </section>
 
@@ -250,21 +233,37 @@
         <h2 id="tools-heading">Bring your history. Plan what's next.</h2>
       </header>
       <div class="tools-grid">
-        <article class="tool">
-          <div class="tool-icon" aria-hidden="true"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12M7 10l5 5 5-5M5 21h14"/></svg></div>
+        <article class="tool tool-import">
+          <div class="tool-art" aria-hidden="true">
+            <div class="art-sources"><span>Flighty</span><span>myFlightRadar24</span><span>App in the Air</span><span>OpenFlights</span></div>
+            <svg class="art-arrow" width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+            <div class="art-result"><b>+214</b><span>flights on your map</span></div>
+          </div>
           <h3>Import from other apps</h3>
-          <p>Bring a CSV export from the app you use today and your history lands on your map.</p>
-          <ul class="import-list"><li>Flighty</li><li>myFlightRadar24</li><li>byAir</li><li>App in the Air</li><li>OpenFlights</li><li>FlightMemory</li><li>JetLovers</li></ul>
+          <p>Bring a CSV export from Flighty, myFlightRadar24, byAir, App in the Air, OpenFlights, FlightMemory or JetLovers, and years of flying land on your map at once.</p>
         </article>
-        <article class="tool">
-          <div class="tool-icon" aria-hidden="true"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="16" rx="3"/><path d="M3 10h18M8 3v4M16 3v4M9 15l2 2 4-4"/></svg></div>
-          <h3>Calendar auto-add <span class="altitude-chip">Altitude</span></h3>
-          <p>With your permission, ClimbLog spots flights in your calendar and adds them for you.</p>
+        <article class="tool tool-calendar">
+          <div class="tool-art" aria-hidden="true">
+            <div class="art-cal">
+              <div class="art-cal-date"><span>Dec</span><b>28</b></div>
+              <div class="art-cal-event"><b>Flight to Chicago</b><span>AA 2899 &middot; 8:05 AM</span></div>
+            </div>
+            <div class="art-added"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5 10 17l9-10"/></svg>Added to ClimbLog</div>
+          </div>
+          <h3>Calendar auto-add</h3>
+          <p>With your permission, ClimbLog spots flights in your calendar and adds them for you, so your log stays complete without lifting a finger.</p>
         </article>
-        <article class="tool">
-          <div class="tool-icon" aria-hidden="true"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3 4 6v6c0 4.5 3.4 8.3 8 9 4.6-.7 8-4.5 8-9V6z"/><path d="M9 12l2 2 4-4"/></svg></div>
+        <article class="tool tool-vault">
+          <div class="tool-art" aria-hidden="true">
+            <div class="art-doc">
+              <div class="art-doc-top"><span>Passport</span><span>United States</span></div>
+              <b>Expires Mar 2031</b>
+              <div class="art-doc-bar"><i></i></div>
+              <span class="art-doc-note">4 years left</span>
+            </div>
+          </div>
           <h3>Travel Vault</h3>
-          <p>Track when passports and visas expire. ClimbLog keeps only the document type, country and expiry date, never numbers or scans. <span class="altitude-chip">Altitude</span> adds reminders.</p>
+          <p>Know when your passports and visas expire before a trip does. ClimbLog keeps only the document type, country and expiry date, never numbers or scans.</p>
         </article>
       </div>
     </div>
@@ -378,6 +377,6 @@
 <!-- /@partial footer -->
 
 <script src="/assets/js/site.js"></script>
-<script src="/assets/js/home.js" defer></script>
+<script src="/assets/js/home.js?v=3" defer></script>
 </body>
 </html>
