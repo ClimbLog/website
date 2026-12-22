@@ -47,7 +47,7 @@
   margin-inline: auto;
 }
 .hero-map { position: absolute; width: 57%; left: 1%; top: 0; }
-.hero-detail { position: absolute; width: 47%; right: 1%; top: 19%; }
+.hero-stats { position: absolute; width: 47%; right: 1%; top: 19%; }
 .home-visual { position: relative; min-width: 0; }
 .home-log-visual { aspect-ratio: 520 / 575; max-width: 520px; width: 100%; margin-inline: auto; }
 .log-phone { position: absolute; width: 51%; left: 3%; top: 0; }
@@ -91,10 +91,10 @@
 .home-passport-visual { margin: 0; max-width: 480px; width: 100%; justify-self: center; }
 .home-passport-visual figcaption { font-size: var(--cl-text-sm); color: var(--text-secondary); margin-top: var(--cl-space-sm); text-align: center; }
 .home-atlas-grid, .home-tools-grid { display: grid; grid-template-columns: repeat(3, minmax(0,1fr)); gap: var(--cl-space-lg); }
-.home-atlas-card { display: flex; flex-direction: column; min-height: 230px; border-top: 3px solid var(--accent); }
+.home-atlas-card { display: flex; flex-direction: column; border-top: 3px solid var(--accent); }
 .home-kicker { color: var(--text-secondary); font-size: var(--cl-text-sm); margin-bottom: var(--cl-space-lg); }
 .home-atlas-card h3 { font-size: var(--cl-text-2xl); margin-bottom: var(--cl-space-md); letter-spacing: -0.03em; }
-.home-atlas-card > p:last-child { color: var(--text-secondary); margin-top: auto; }
+.home-atlas-card > p:last-child { color: var(--text-secondary); }
 .home-atlas-access { margin-top: var(--cl-space-xl); color: var(--text-secondary); }
 .home-atlas-access strong { color: var(--text); }
 .home-tool { background: var(--bg); }
@@ -118,10 +118,6 @@
 .home-privacy-grid article { border-top: 1px solid var(--border); padding-top: var(--cl-space-lg); }
 .home-privacy-link { margin-top: var(--cl-space-xl); font-size: var(--cl-text-base); }
 .home-faq-layout { align-items: start; grid-template-columns: minmax(0,0.7fr) minmax(0,1.3fr); }
-.home-faq-list { border-top: 1px solid var(--border); }
-.home-faq-list details { border-bottom: 1px solid var(--border); }
-.home-faq-list summary { padding-block: var(--cl-space-lg); font-weight: var(--cl-weight-semibold); cursor: pointer; }
-.home-faq-list details p { color: var(--text-secondary); padding-bottom: var(--cl-space-lg); }
 .home-cta { text-align: center; }
 .home-cta .lede { margin-inline: auto; }
 .home-cta .home-downloads { justify-content: center; }
@@ -135,7 +131,6 @@
   .home-stat-screen { padding: var(--cl-space-sm); }
   .home-privacy-grid { grid-template-columns: repeat(2,minmax(0,1fr)); }
   .home-atlas-grid, .home-tools-grid { grid-template-columns: 1fr; }
-  .home-atlas-card { min-height: 0; }
 }
 @media (max-width: 520px) {
   .home .container { padding-inline: var(--cl-space-lg); }
