@@ -180,18 +180,9 @@
 .atlas-feature .atlas-era { font-size: var(--cl-text-sm); font-weight: var(--cl-weight-bold); letter-spacing: 0.12em; text-transform: uppercase; color: #9FA8FF; }
 .atlas-feature h3 { font-size: clamp(1.7rem, 2.6vw, 2.2rem); line-height: 1.12; margin-top: var(--cl-space-md); color: #fff; letter-spacing: -0.03em; }
 .atlas-feature .atlas-codes { color: rgba(255, 255, 255, 0.6); }
-.atlas-banner {
-  display: flex; gap: 10px; align-items: flex-start;
-  margin-top: var(--cl-space-xl); padding: 12px 14px; border-radius: 14px;
-  background: rgba(255, 159, 10, 0.12); border: 1px solid rgba(255, 159, 10, 0.45);
-  color: #FFB340; font-size: var(--cl-text-sm);
-}
-.atlas-banner svg { flex: none; margin-top: 2px; }
-.atlas-banner span { display: grid; color: rgba(255, 255, 255, 0.88); }
-.atlas-banner b { color: #FFB340; font-size: 12px; letter-spacing: 0.08em; text-transform: uppercase; }
 .atlas-strip {
   display: grid; grid-template-columns: repeat(3, 1fr);
-  margin-top: var(--cl-space-lg); border-radius: 14px; overflow: hidden;
+  margin-top: var(--cl-space-xl); border-radius: 14px; overflow: hidden;
   background: rgba(255, 255, 255, 0.07);
 }
 .atlas-strip div { padding: 14px 8px; text-align: center; }
