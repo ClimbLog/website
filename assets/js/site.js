@@ -105,6 +105,24 @@ const STORE_LINKS = {
   items.forEach(el => io.observe(el));
 })();
 
+/* ---- Back to top (long pages) ---------------------------------------------- */
+(function backToTop() {
+  const btn = document.querySelector('[data-back-to-top]');
+  if (!btn) return;
+  const update = () => btn.classList.toggle('is-visible', window.scrollY > window.innerHeight * 1.2);
+  window.addEventListener('scroll', update, { passive: true });
+  update();
+  btn.addEventListener('click', (e) => {
+    e.preventDefault();
+    window.scrollTo({ top: 0 });
+    const main = document.getElementById('main');
+    if (main) {
+      if (!main.hasAttribute('tabindex')) main.setAttribute('tabindex', '-1');
+      main.focus({ preventScroll: true });
+    }
+  });
+})();
+
 /* ---- Footer year --------------------------------------------------------- */
 (function year() {
   const el = document.querySelector('[data-year]');
