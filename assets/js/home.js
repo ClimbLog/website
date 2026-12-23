@@ -130,3 +130,24 @@
   plans.before(sw);
   show('altitude');
 })();
+
+// Phones: the sticky get-the-app bar shows once the hero store buttons have
+// scrolled away, and steps aside while the closing CTA's own buttons are on screen.
+(() => {
+  const bar = document.querySelector('[data-get-bar]');
+  const hero = document.querySelector('.home-hero .home-downloads');
+  const cta = document.getElementById('get');
+  if (!bar || !hero || !('IntersectionObserver' in window)) return;
+  let pastHero = false; let atCta = false;
+  const sync = () => {
+    const on = pastHero && !atCta;
+    bar.classList.toggle('is-visible', on);
+    document.documentElement.classList.toggle('has-get-bar', on);
+    bar.toggleAttribute('inert', !on);
+  };
+  new IntersectionObserver(([e]) => {
+    pastHero = !e.isIntersecting && e.boundingClientRect.top < 0; sync();
+  }).observe(hero);
+  if (cta) new IntersectionObserver(([e]) => { atCta = e.isIntersecting; sync(); }).observe(cta);
+  sync();
+})();
