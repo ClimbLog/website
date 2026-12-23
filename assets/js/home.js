@@ -88,23 +88,6 @@
   });
 })();
 
-// Phones: [data-more] blocks hide their .m-extra copy behind a More button.
-(() => {
-  document.querySelectorAll('[data-more]').forEach((box) => {
-    const btn = document.createElement('button');
-    btn.type = 'button';
-    btn.className = 'more-toggle';
-    btn.textContent = 'More';
-    btn.setAttribute('aria-expanded', 'false');
-    btn.addEventListener('click', () => {
-      const open = box.classList.toggle('is-open');
-      btn.setAttribute('aria-expanded', String(open));
-      btn.textContent = open ? 'Less' : 'More';
-    });
-    box.appendChild(btn);
-  });
-})();
-
 // Phones: Altitude shows one plan at a time behind a Free / Altitude switch.
 // The CSS only hides a plan on phones, so wider screens keep both side by side.
 (() => {
@@ -131,23 +114,97 @@
   show('altitude');
 })();
 
-// Phones: the sticky get-the-app bar shows once the hero store buttons have
-// scrolled away, and steps aside while the closing CTA's own buttons are on screen.
+// Phones: the sticky get-the-app bar behaves like the browser's own toolbar.
+// It appears past the hero, tucks away while you scroll down to read, comes
+// back when you scroll up, and steps aside over the closing CTA's own buttons.
 (() => {
   const bar = document.querySelector('[data-get-bar]');
   const hero = document.querySelector('.home-hero .home-downloads');
   const cta = document.getElementById('get');
   if (!bar || !hero || !('IntersectionObserver' in window)) return;
-  let pastHero = false; let atCta = false;
+  let pastHero = false; let atCta = false; let goingUp = false; let lastY = window.scrollY;
   const sync = () => {
-    const on = pastHero && !atCta;
+    const on = pastHero && !atCta && goingUp;
     bar.classList.toggle('is-visible', on);
     document.documentElement.classList.toggle('has-get-bar', on);
     bar.toggleAttribute('inert', !on);
   };
+  window.addEventListener('scroll', () => {
+    const y = window.scrollY;
+    if (Math.abs(y - lastY) < 8) return;
+    const up = y < lastY;
+    lastY = y;
+    if (up !== goingUp) { goingUp = up; sync(); }
+  }, { passive: true });
   new IntersectionObserver(([e]) => {
     pastHero = !e.isIntersecting && e.boundingClientRect.top < 0; sync();
   }).observe(hero);
   if (cta) new IntersectionObserver(([e]) => { atCta = e.isIntersecting; sync(); }).observe(cta);
   sync();
+})();
+
+// Phones: fit each section to one screen. The phone screenshots are peeks
+// (cropped from the top), so first shorten a section's peeks just enough to
+// fit, down to a floor; only if it still overflows, scale the section down a
+// little. Screen height comes from 100lvh (browser bars tucked away, as they
+// are while you scroll down to read), and the fit only reruns when the width
+// changes, so nothing jumps as those bars slide in and out.
+(() => {
+  const mq = window.matchMedia('(max-width: 560px)');
+  if (!('zoom' in document.documentElement.style)) return;
+  const sections = Array.from(document.querySelectorAll('.home > section'))
+    .filter((s) => !s.classList.contains('home-faq') && !s.classList.contains('home-cta'));
+  const nav = document.querySelector('.site-nav');
+  const bar = document.querySelector('[data-get-bar]');
+  const probe = document.createElement('div');
+  probe.style.cssText = 'position:absolute;top:0;left:-9999px;width:1px;height:100lvh;visibility:hidden;pointer-events:none';
+  document.body.appendChild(probe);
+
+  const reset = (sec) => {
+    Array.from(sec.children).forEach((k) => { k.style.zoom = ''; });
+    sec.querySelectorAll('.device').forEach((d) => { d.style.height = ''; d.style.width = ''; d.style.aspectRatio = ''; });
+  };
+
+  const fit = () => {
+    sections.forEach(reset);
+    if (!mq.matches) return;
+    const screen = probe.offsetHeight || window.innerHeight;
+    const navH = nav ? nav.offsetHeight : 60;
+    sections.forEach((sec) => {
+      const avail = screen - navH - 6;
+      let over = sec.offsetHeight - avail;
+      if (over <= 0) return;
+      // 1) shorten the phone peeks in this section
+      const devices = Array.from(sec.querySelectorAll('.device'));
+      if (devices.length) {
+        const h0 = Math.max(...devices.map((d) => d.getBoundingClientRect().height));
+        const whole = devices.length === 1 && devices[0].classList.contains('passport-a');
+        const floor = whole ? 300 : 210;
+        const h = Math.max(floor, Math.round(h0 - over));
+        devices.forEach((d) => {
+          d.style.aspectRatio = 'auto';
+          d.style.height = h + 'px';
+          if (whole) d.style.width = Math.round(h / 2.1125) + 'px';
+        });
+        over = sec.offsetHeight - avail;
+      }
+      // 2) still over: scale the section's content a little
+      if (over > 0) {
+        const kids = Array.from(sec.children);
+        const floor = devices.length ? 0.86 : 0.8; // no peeks to shorten: allow a bit more
+        const z = Math.max(floor, avail / sec.offsetHeight).toFixed(3);
+        kids.forEach((k) => { k.style.zoom = z; });
+      }
+    });
+  };
+
+  let lastW = window.innerWidth;
+  let raf = 0;
+  const schedule = () => { cancelAnimationFrame(raf); raf = requestAnimationFrame(fit); };
+  window.addEventListener('resize', () => { if (window.innerWidth !== lastW) { lastW = window.innerWidth; schedule(); } });
+  mq.addEventListener?.('change', schedule);
+  if (document.fonts && document.fonts.ready) document.fonts.ready.then(schedule);
+  window.addEventListener('load', schedule);
+  document.querySelectorAll('.home .device').forEach((img) => { if (!img.complete) img.addEventListener('load', schedule, { once: true }); });
+  schedule();
 })();

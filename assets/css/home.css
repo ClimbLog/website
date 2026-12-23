@@ -111,7 +111,7 @@
   :root:not([data-theme='light']) .sa-warn { color: #FFC56B; }
   :root:not([data-theme='light']) .sa-ok { color: #7EE29A; }
 }
-.swipe-dots, .more-toggle { display: none; }
+.swipe-dots { display: none; }
 
 /* ---- World ------------------------------------------------------------------ */
 .home-world {
@@ -452,13 +452,6 @@
   .swipe-dots span { width: 6px; height: 6px; border-radius: 99px; background: var(--text-secondary); opacity: 0.35; transition: width 0.2s ease, opacity 0.2s ease; }
   .swipe-dots span.is-on { width: 18px; opacity: 0.9; background: var(--accent); }
   .ctx-charcoal .swipe-dots span:not(.is-on) { background: #fff; }
-  /* Longer copy waits behind a More button */
-  .js [data-more]:not(.is-open) .m-extra { display: none; }
-  .more-toggle {
-    display: inline-flex; margin-top: var(--cl-space-lg); padding: 0.45rem 0.9rem; border-radius: 99px;
-    border: 1px solid var(--border); background: var(--surface); color: var(--accent);
-    font: inherit; font-size: var(--cl-text-sm); font-weight: var(--cl-weight-semibold); cursor: pointer;
-  }
   .tag { padding: 10px 14px; }
   .tag b { font-size: var(--cl-text-base); }
   .home-downloads .store-btn { flex: 1; min-width: 0; }
@@ -530,14 +523,17 @@
    and spacing tighten, and the map stats sit in two rows of three.
    Everything here is scoped to 560px and below; desktop is untouched.        */
 @media (max-width: 560px) {
-  .home .section { padding-block: 2.75rem; }
+  .home .section { padding-block: 2rem; }
+  .step-desc { display: none; }
   .home h2 { font-size: 1.95rem; line-height: 1.08; }
   .home .lede { font-size: 1rem; line-height: 1.5; }
   .home-copy .lede, .home-section-heading .lede, .home-center-heading .lede, .home-stack-copy .lede { margin-top: var(--cl-space-md); }
   .home-center-heading { margin-bottom: var(--cl-space-xl); }
   .home-section-heading { margin-bottom: var(--cl-space-xl); }
 
-  /* Phone peeks: crop to the top of the screen and fade the bottom edge */
+  /* Phone peeks: crop to the top of the screen and fade the bottom edge.
+     No drop shadow: Safari shadows a cropped image's whole box (grey corners). */
+  :root .home .device { filter: none; }
   .home .device {
     aspect-ratio: 480 / 600; height: auto; object-fit: cover; object-position: top;
     -webkit-mask-image: linear-gradient(to bottom, #000 72%, transparent 98%);
@@ -563,7 +559,6 @@
   .home-steps li > span { height: 32px; border-radius: 10px; font-size: var(--cl-text-sm); }
   .home-steps h3 { font-size: var(--cl-text-base); line-height: 32px; }
   .step-art { margin-top: 4px; }
-  .more-toggle { margin-top: var(--cl-space-md); }
   .home-log-device .device { width: min(70vw, 290px); aspect-ratio: 480 / 430; }
 
   /* Map and stats: globe peek, then two rows of three stats */
@@ -590,15 +585,19 @@
   /* Airline Atlas */
   .atlas-layout { gap: var(--cl-space-xl); }
   .atlas-counts { margin-top: var(--cl-space-lg); }
-  .atlas-ticket { padding: 1.4rem; }
+  .atlas-ticket { padding: 1.15rem 1.25rem; }
+  .atlas-ticket-top { gap: 0.5rem; }
   .atlas-ticket h3 { font-size: 1.6rem; margin-top: var(--cl-space-md); }
   .home-atlas h2 { font-size: 1.8rem; }
   .atlas-ticket-stats { margin-top: var(--cl-space-lg); padding-top: var(--cl-space-md); }
   .tag { padding: 7px 12px; }
   .tag b { font-size: var(--cl-text-sm); }
   .marquee + .marquee { margin-top: 8px; }
-  .atlas-ticket-story { font-size: var(--cl-text-sm); line-height: 1.5; }
-  .atlas-wall { margin-top: var(--cl-space-xl); }
+  .atlas-ticket-story { font-size: 13px; line-height: 1.45; margin-top: var(--cl-space-md); }
+  .atlas-ticket-stats dd { font-size: 1.3rem; }
+  .atlas-wall { margin-top: var(--cl-space-lg); }
+  .home-atlas .lede { font-size: 0.95rem; }
+  .atlas-counts > div { padding-block: 10px; }
 
   /* Altitude */
   .plan { padding: 1.25rem 1.25rem 1.4rem; }
@@ -610,4 +609,13 @@
   .has-get-bar .back-to-top { opacity: 0; visibility: hidden; pointer-events: none; }
   .js .get-bar { padding-block: 8px calc(8px + env(safe-area-inset-bottom)); }
   .get-bar-btn { padding-block: 0.45rem; }
+}
+/* Narrow phones (many Androids report 360-384px): a touch smaller type */
+@media (max-width: 384px) {
+  .home h2, .home-stack-copy h2 { font-size: 1.75rem; }
+  .home-atlas h2 { font-size: 1.65rem; }
+  .home .lede { font-size: 0.95rem; }
+  .home-checklist li { font-size: 0.92rem; }
+  .home-checklist { gap: 6px; }
+  .home-hero h1 { font-size: 2.15rem; }
 }
