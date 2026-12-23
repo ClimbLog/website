@@ -60,3 +60,47 @@
   window.addEventListener('load', schedule);
   schedule();
 })();
+
+// Phones: swipe strips (phone screens, travel tools) get position dots.
+(() => {
+  document.querySelectorAll('.device-row, .tools-grid').forEach((row) => {
+    const items = Array.from(row.children);
+    if (items.length < 2) return;
+    const dots = document.createElement('div');
+    dots.className = 'swipe-dots';
+    dots.setAttribute('aria-hidden', 'true');
+    items.forEach(() => dots.appendChild(document.createElement('span')));
+    row.after(dots);
+    const marks = Array.from(dots.children);
+    const update = () => {
+      const mid = row.scrollLeft + row.clientWidth / 2;
+      let best = 0; let bestD = Infinity;
+      items.forEach((it, i) => {
+        const d = Math.abs(it.offsetLeft + it.offsetWidth / 2 - mid);
+        if (d < bestD) { bestD = d; best = i; }
+      });
+      marks.forEach((m, i) => m.classList.toggle('is-on', i === best));
+    };
+    let raf = 0;
+    row.addEventListener('scroll', () => { cancelAnimationFrame(raf); raf = requestAnimationFrame(update); }, { passive: true });
+    window.addEventListener('resize', update);
+    update();
+  });
+})();
+
+// Phones: [data-more] blocks hide their .m-extra copy behind a More button.
+(() => {
+  document.querySelectorAll('[data-more]').forEach((box) => {
+    const btn = document.createElement('button');
+    btn.type = 'button';
+    btn.className = 'more-toggle';
+    btn.textContent = 'More';
+    btn.setAttribute('aria-expanded', 'false');
+    btn.addEventListener('click', () => {
+      const open = box.classList.toggle('is-open');
+      btn.setAttribute('aria-expanded', String(open));
+      btn.textContent = open ? 'Less' : 'More';
+    });
+    box.appendChild(btn);
+  });
+})();
