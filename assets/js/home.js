@@ -104,3 +104,29 @@
     box.appendChild(btn);
   });
 })();
+
+// Phones: Altitude shows one plan at a time behind a Free / Altitude switch.
+// The CSS only hides a plan on phones, so wider screens keep both side by side.
+(() => {
+  const plans = document.querySelector('.plans');
+  if (!plans) return;
+  const sw = document.createElement('div');
+  sw.className = 'plan-switch';
+  sw.setAttribute('role', 'group');
+  sw.setAttribute('aria-label', 'Choose a plan to view');
+  const buttons = [['free', 'Free'], ['altitude', 'Altitude']].map(([key, label]) => {
+    const b = document.createElement('button');
+    b.type = 'button';
+    b.dataset.plan = key;
+    b.textContent = label;
+    b.addEventListener('click', () => show(key));
+    sw.appendChild(b);
+    return b;
+  });
+  const show = (key) => {
+    plans.dataset.show = key;
+    buttons.forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.plan === key)));
+  };
+  plans.before(sw);
+  show('altitude');
+})();

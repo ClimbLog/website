@@ -359,6 +359,7 @@
 .pv-line b { display: inline-flex; align-items: center; gap: 5px; color: #2E9E4F; font-weight: var(--cl-weight-semibold); }
 .privacy-grid h3 { font-size: var(--cl-text-lg); }
 .privacy-grid p { color: var(--text-secondary); margin-top: var(--cl-space-sm); }
+.pv-icon, .plan-switch { display: none; }
 .privacy-links { margin-top: var(--cl-space-2xl); display: flex; gap: var(--cl-space-md); color: var(--text-secondary); }
 
 /* ---- FAQ / CTA ------------------------------------------------------------- */
@@ -397,7 +398,26 @@
 }
 @media (max-width: 560px) {
   .home .container { padding-inline: var(--cl-space-lg); }
-  .privacy-grid { grid-template-columns: minmax(0, 1fr); }
+  /* Privacy: compact icon rows */
+  .privacy-grid { grid-template-columns: minmax(0, 1fr); gap: 0; border: 1px solid var(--border); border-radius: 18px; background: var(--surface); overflow: hidden; }
+  .privacy-grid article { display: grid; grid-template-columns: 36px 1fr; column-gap: 14px; align-items: start; padding: 14px 16px; }
+  .privacy-grid article + article { border-top: 1px solid var(--border); }
+  .privacy-grid .pv-art { display: none; }
+  .pv-icon { display: grid; place-items: center; grid-row: span 2; width: 36px; height: 36px; border-radius: 10px; color: var(--accent); background: color-mix(in srgb, var(--accent) 12%, transparent); }
+  .privacy-grid h3 { font-size: var(--cl-text-base); }
+  .privacy-grid p { margin-top: 2px; font-size: var(--cl-text-sm); line-height: 1.45; }
+  /* Altitude: one plan at a time behind a Free / Altitude switch */
+  .js .plan-switch {
+    display: flex; width: fit-content; margin: 0 auto var(--cl-space-lg); padding: 4px; border-radius: 99px;
+    background: rgba(255, 255, 255, 0.08); border: 1px solid rgba(255, 255, 255, 0.12);
+  }
+  .plan-switch button {
+    font: inherit; font-size: var(--cl-text-sm); font-weight: var(--cl-weight-semibold); cursor: pointer;
+    padding: 0.5rem 1.25rem; border: 0; border-radius: 99px; background: transparent; color: rgba(255, 255, 255, 0.7);
+  }
+  .plan-switch button[aria-pressed='true'] { background: #fff; color: #14141F; }
+  .plan-switch button[data-plan='altitude'][aria-pressed='true'] { background: var(--cl-altitude); color: #1A1407; }
+  .js .plans[data-show='free'] .plan-altitude, .js .plans[data-show='altitude'] .plan:not(.plan-altitude) { display: none; }
   /* Phones: swipeable row of near full-size screens */
   .device-row, .tools-grid {
     position: relative; display: flex; gap: 16px; max-width: none; overflow-x: auto; scroll-snap-type: x mandatory;
