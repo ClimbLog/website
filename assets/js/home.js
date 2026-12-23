@@ -175,7 +175,7 @@
       let over = sec.offsetHeight - avail;
       if (over <= 0) return;
       // 1) shorten the phone peeks in this section
-      const devices = Array.from(sec.querySelectorAll('.device'));
+      const devices = Array.from(sec.querySelectorAll('.device')).filter((d) => d.offsetParent !== null);
       if (devices.length) {
         const h0 = Math.max(...devices.map((d) => d.getBoundingClientRect().height));
         const whole = devices.length === 1 && devices[0].classList.contains('passport-a');

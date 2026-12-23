@@ -619,3 +619,43 @@
   .home-checklist { gap: 6px; }
   .home-hero h1 { font-size: 2.15rem; }
 }
+
+/* ---- Friends on phones: app pieces instead of phone peeks -------------------
+   The phone screenshots get too short to read in this text-heavy section, so
+   phones show a friend card and two real alert cards instead.               */
+.friends-art { display: none; }
+@media (max-width: 560px) {
+  .home-friends .friends-devices, .home-friends .friends-devices + .swipe-dots { display: none; }
+  .friends-art { display: grid; gap: 10px; }
+  .fa-friend {
+    display: grid; grid-template-columns: auto 1fr; align-items: center; column-gap: 12px;
+    padding: 10px 12px; border-radius: 16px; background: var(--surface); border: 1px solid var(--border);
+    box-shadow: 0 12px 26px -18px rgba(0, 0, 0, 0.35);
+  }
+  .fa-avatar { display: grid; place-items: center; width: 44px; height: 44px; border-radius: 50%; font-size: 24px; background: color-mix(in srgb, var(--text) 7%, transparent); }
+  .fa-who { min-width: 0; }
+  .fa-who b { display: block; font-size: 15px; color: var(--text); letter-spacing: -0.01em; }
+  .fa-who b span { font-size: 12px; font-weight: var(--cl-weight-regular, 400); color: var(--text-secondary); letter-spacing: 0; margin-left: 4px; }
+  .fa-next {
+    margin-top: 6px; width: fit-content; max-width: 100%; display: flex; align-items: center; gap: 6px; padding: 5px 9px; border-radius: 9px;
+    font-size: 12.5px; font-weight: var(--cl-weight-semibold); color: #7448D6; background: rgba(124, 77, 219, 0.11); white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+  }
+  .fa-lock {
+    display: grid; gap: 6px; padding: 8px; border-radius: 18px;
+    background: radial-gradient(120% 90% at 20% 0%, #6B655E, #2D2B2E 60%, #1C1B1F);
+  }
+  .fa-lock-app { color: #fff; font-size: 15px; margin: 0 2px 1px; }
+  .fa-note {
+    display: grid; grid-template-columns: 30px 1fr auto; align-items: center; gap: 10px;
+    padding: 9px 11px; border-radius: 14px; background: rgba(255, 255, 255, 0.16);
+    -webkit-backdrop-filter: blur(8px); backdrop-filter: blur(8px);
+  }
+  .fa-note img { border-radius: 7px; }
+  .fa-note b { display: block; font-size: 13px; color: #fff; line-height: 1.25; }
+  .fa-note span { display: block; font-size: 12.5px; color: rgba(255, 255, 255, 0.88); line-height: 1.3; }
+  .fa-note small { align-self: start; font-size: 11px; color: rgba(255, 255, 255, 0.6); }
+  :root[data-theme='dark'] .fa-next { color: #C4B0FF; background: rgba(196, 176, 255, 0.14); }
+}
+@media (max-width: 560px) and (prefers-color-scheme: dark) {
+  :root:not([data-theme='light']) .fa-next { color: #C4B0FF; background: rgba(196, 176, 255, 0.14); }
+}
