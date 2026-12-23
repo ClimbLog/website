@@ -406,6 +406,8 @@
     padding-block: var(--slide-pad);
     display: flex; flex-direction: column; justify-content: center;
     scroll-snap-align: start;
+    scroll-margin-top: 0; /* site.css adds nav + 16px for anchors; it would offset every snap */
+    scroll-snap-stop: always;
   }
   .home > section > .container { width: 100%; }
   .site-footer { scroll-snap-align: end; }
