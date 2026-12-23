@@ -656,3 +656,12 @@ select {
 .js .back-to-top.is-visible { visibility: visible; }
 @media (prefers-reduced-motion: reduce) { .back-to-top { transition: none; } }
 #main:focus { outline: none; }
+
+/* ---- Phones: solid top bar ------------------------------------------------
+   iOS Safari let the light page colour show at the bar's corners (the blur's
+   edge and the rubber-band area above the page). On phones the bar is opaque
+   and the canvas behind the page matches it.                                 */
+@media (max-width: 560px) {
+  html { background: #242434; }
+  .site-nav { background: #242434; -webkit-backdrop-filter: none; backdrop-filter: none; }
+}
