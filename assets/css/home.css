@@ -333,7 +333,7 @@
   background: linear-gradient(160deg, rgba(201, 168, 76, 0.16), rgba(201, 168, 76, 0.04));
   border-color: color-mix(in srgb, var(--cl-altitude) 70%, transparent);
 }
-.plan-altitude h3 { color: var(--cl-altitude-light); display: flex; align-items: center; gap: 10px; }
+.plan-altitude h3 { color: var(--cl-altitude-light); display: flex; align-items: center; gap: 8px; }
 .altitude-mark { flex: none; color: var(--cl-altitude); }
 .plan-altitude .home-checklist .tick { color: var(--cl-altitude); }
 .plan-note { margin-top: var(--cl-space-xl); color: var(--text-secondary); font-size: var(--cl-text-base); }
