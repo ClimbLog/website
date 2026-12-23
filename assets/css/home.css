@@ -523,3 +523,91 @@
   .has-get-bar .back-to-top { bottom: calc(76px + env(safe-area-inset-bottom)); }
 }
 @media (max-width: 560px) and (prefers-reduced-motion: reduce) { .js .get-bar { transition: none; } }
+
+/* ---- Phone layout ----------------------------------------------------------
+   Phones get their own layout: every section aims to fit on one screen.
+   Phone screenshots become "peeks" (the top of the screen, fading out), copy
+   and spacing tighten, and the map stats sit in two rows of three.
+   Everything here is scoped to 560px and below; desktop is untouched.        */
+@media (max-width: 560px) {
+  .home .section { padding-block: 2.75rem; }
+  .home h2 { font-size: 1.95rem; line-height: 1.08; }
+  .home .lede { font-size: 1rem; line-height: 1.5; }
+  .home-copy .lede, .home-section-heading .lede, .home-center-heading .lede, .home-stack-copy .lede { margin-top: var(--cl-space-md); }
+  .home-center-heading { margin-bottom: var(--cl-space-xl); }
+  .home-section-heading { margin-bottom: var(--cl-space-xl); }
+
+  /* Phone peeks: crop to the top of the screen and fade the bottom edge */
+  .home .device {
+    aspect-ratio: 480 / 600; height: auto; object-fit: cover; object-position: top;
+    -webkit-mask-image: linear-gradient(to bottom, #000 72%, transparent 98%);
+    mask-image: linear-gradient(to bottom, #000 72%, transparent 98%);
+  }
+  .home .device-row .device { flex: 0 0 70vw; width: 70vw; max-width: 290px; }
+  .home .friends-b { object-position: bottom; -webkit-mask-image: linear-gradient(to top, #000 72%, transparent 98%); mask-image: linear-gradient(to top, #000 72%, transparent 98%); }
+  .home .passport-devices .passport-a { flex-basis: auto; width: min(56vw, 230px); aspect-ratio: auto; -webkit-mask-image: none; mask-image: none; }
+  .device-row { padding-bottom: 6px; }
+  .swipe-dots { margin-top: 2px; }
+
+  /* Hero */
+  .home-hero { padding-top: 2rem; }
+  .home-hero h1 { font-size: 2.35rem; }
+  .home-hero .lede { margin-top: var(--cl-space-md); }
+  .home-hero-layout { gap: var(--cl-space-xl); }
+  .home-hero .home-downloads { margin-top: var(--cl-space-lg); }
+
+  /* Flight log: copy, steps with their app pieces, then a short phone peek */
+  .home-log .home-split { gap: var(--cl-space-xl); }
+  .home-steps { margin-top: var(--cl-space-lg); gap: var(--cl-space-md); }
+  .home-steps li { grid-template-columns: 32px 1fr; gap: var(--cl-space-md); }
+  .home-steps li > span { height: 32px; border-radius: 10px; font-size: var(--cl-text-sm); }
+  .home-steps h3 { font-size: var(--cl-text-base); line-height: 32px; }
+  .step-art { margin-top: 4px; }
+  .more-toggle { margin-top: var(--cl-space-md); }
+  .home-log-device .device { width: min(70vw, 290px); aspect-ratio: 480 / 430; }
+
+  /* Map and stats: globe peek, then two rows of three stats */
+  .world-layout { display: flex; flex-direction: column; gap: var(--cl-space-lg); }
+  .world-device { order: -1; width: min(70vw, 290px); }
+  .world-device .device { object-position: center 30%; aspect-ratio: 480 / 560; -webkit-mask-image: linear-gradient(to bottom, transparent 2%, #000 18%, #000 78%, transparent 98%); mask-image: linear-gradient(to bottom, transparent 2%, #000 18%, #000 78%, transparent 98%); }
+  .world-stats { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--cl-space-md); width: 100%; text-align: left; }
+  .world-stats-left { text-align: left; }
+  .world-stats dt { font-size: 10.5px; letter-spacing: 0.08em; }
+  .world-stats dd { font-size: 1.6rem; }
+  .world-rank-bar { margin-top: 6px; height: 5px; }
+  .world-stats-right { grid-template-columns: repeat(2, minmax(0, 1fr)) minmax(0, 1fr); }
+  .world-stats-right .world-rank { grid-column: 1 / -1; display: grid; grid-template-columns: auto 1fr; align-items: center; column-gap: 14px; }
+  .world-rank dt { grid-column: 1 / -1; }
+  .world-rank-bar { margin-top: 0; max-width: none; }
+
+  /* Friends and Passport */
+  .home-stack { gap: var(--cl-space-xl); }
+  .home-stack-copy h2 { font-size: 1.95rem; }
+  .home-checklist { margin-top: var(--cl-space-lg); gap: var(--cl-space-sm); }
+  .home-share-link { margin-top: var(--cl-space-lg); display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
+  .home-share-link code { padding: 0.35rem 0.7rem; font-size: var(--cl-text-sm); }
+
+  /* Airline Atlas */
+  .atlas-layout { gap: var(--cl-space-xl); }
+  .atlas-counts { margin-top: var(--cl-space-lg); }
+  .atlas-ticket { padding: 1.4rem; }
+  .atlas-ticket h3 { font-size: 1.6rem; margin-top: var(--cl-space-md); }
+  .home-atlas h2 { font-size: 1.8rem; }
+  .atlas-ticket-stats { margin-top: var(--cl-space-lg); padding-top: var(--cl-space-md); }
+  .tag { padding: 7px 12px; }
+  .tag b { font-size: var(--cl-text-sm); }
+  .marquee + .marquee { margin-top: 8px; }
+  .atlas-ticket-story { font-size: var(--cl-text-sm); line-height: 1.5; }
+  .atlas-wall { margin-top: var(--cl-space-xl); }
+
+  /* Altitude */
+  .plan { padding: 1.25rem 1.25rem 1.4rem; }
+  .plan .home-checklist { gap: 6px; margin-top: var(--cl-space-md); }
+  .plan .home-checklist li { font-size: var(--cl-text-sm); }
+  .plans-footnote { margin-top: var(--cl-space-lg); font-size: var(--cl-text-sm); }
+
+  /* Bottom chrome: the get-the-app bar replaces the floating Top button */
+  .has-get-bar .back-to-top { opacity: 0; visibility: hidden; pointer-events: none; }
+  .js .get-bar { padding-block: 8px calc(8px + env(safe-area-inset-bottom)); }
+  .get-bar-btn { padding-block: 0.45rem; }
+}
