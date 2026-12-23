@@ -163,7 +163,7 @@
   const reset = (sec) => {
     Array.from(sec.children).forEach((k) => { k.style.zoom = ''; });
     sec.querySelectorAll('.device').forEach((d) => { d.style.height = ''; d.style.width = ''; d.style.aspectRatio = ''; });
-    sec.querySelectorAll('.passport-card').forEach((d) => { d.style.width = ''; });
+    sec.querySelectorAll('.passport-card, .shot-card').forEach((d) => { d.style.width = ''; });
   };
 
   const fit = () => {
@@ -177,8 +177,14 @@
       if (over <= 0) return;
       // 1) shorten the phone peeks in this section
       const devices = Array.from(sec.querySelectorAll('.device')).filter((d) => d.offsetParent !== null);
-      const cards = Array.from(sec.querySelectorAll('.passport-card')).filter((d) => d.offsetParent !== null);
-      if (devices.length) {
+      const cards = Array.from(sec.querySelectorAll('.passport-card, .shot-card')).filter((d) => d.offsetParent !== null);
+      if (devices.length && sec.classList.contains('home-hero')) {
+        // side-by-side hero phones keep their crop and get narrower instead
+        const r0 = devices[0].getBoundingClientRect();
+        const w = Math.max(130, Math.round(r0.width - over * (r0.width / r0.height)));
+        devices.forEach((d) => { d.style.width = w + 'px'; });
+        over = sec.offsetHeight - avail;
+      } else if (devices.length) {
         const h0 = Math.max(...devices.map((d) => d.getBoundingClientRect().height));
         const whole = devices.length === 1 && devices[0].classList.contains('passport-a');
         const floor = whole ? 300 : 210;
@@ -190,11 +196,11 @@
         });
         over = sec.offsetHeight - avail;
       }
-      // 1b) the Passport card scales as a whole (never cropped)
+      // 1b) screenshot cards (Passport, Flights) scale as a whole, never cropped
       if (over > 0 && cards.length) {
         const card = cards[0];
         const w0 = card.getBoundingClientRect().width;
-        const ratio = card.naturalWidth ? card.naturalHeight / card.naturalWidth : 1.575;
+        const ratio = card.naturalWidth ? card.naturalHeight / card.naturalWidth : 1;
         const w = Math.max(240, Math.round(w0 - over / ratio));
         card.style.width = w + 'px';
         over = sec.offsetHeight - avail;

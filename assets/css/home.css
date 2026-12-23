@@ -371,7 +371,6 @@
 .privacy-grid h3 { font-size: var(--cl-text-lg); }
 .privacy-grid p { color: var(--text-secondary); margin-top: var(--cl-space-sm); }
 .pv-icon, .plan-switch { display: none; }
-.privacy-links { margin-top: var(--cl-space-2xl); display: flex; gap: var(--cl-space-md); color: var(--text-secondary); }
 
 /* ---- FAQ / CTA ------------------------------------------------------------- */
 .home-faq { background: var(--surface); }
@@ -670,4 +669,28 @@
     display: block; width: 100%; max-width: 360px; height: auto; margin-inline: auto; border-radius: 22px;
     box-shadow: 0 24px 50px -22px rgba(0, 0, 0, 0.6), 0 0 0 1px rgba(255, 255, 255, 0.12);
   }
+}
+
+/* ---- FAQ: the support line sits under the questions ----------------------- */
+.faq-more { margin-top: var(--cl-space-lg); color: var(--text-secondary); }
+
+/* ---- Phones: hero shows both screens at once; the log shows its list -----
+   flights-card-*.webp is the Flights screen cropped to the header and first
+   three flights, so the rows read at full width instead of one row peeking. */
+.shot-card { display: none; }
+@media (max-width: 560px) {
+  .home-hero .hero-devices.device-row {
+    display: flex; overflow: visible; gap: 12px; justify-content: center; margin-inline: 0; padding: 0;
+  }
+  .home .hero-devices .device { flex: 0 1 auto; width: calc(50% - 6px); max-width: 220px; aspect-ratio: 480 / 760; }
+  .home-hero .hero-devices + .swipe-dots { display: none; }
+  .home-log .home-log-device .device { display: none; }
+  .shot-card {
+    display: block; width: 100%; max-width: 380px; height: auto; margin-inline: auto; border-radius: 20px;
+    box-shadow: 0 18px 40px -24px rgba(0, 0, 0, 0.45), 0 0 0 1px var(--border);
+  }
+  /* store buttons: keep 'Coming soon to' on one line */
+  .home-downloads { gap: 10px; }
+  .home-downloads .store-btn { padding: 0.6rem 0.8rem; gap: 8px; }
+  .home-downloads .store-btn small, .get-bar-btn small { white-space: nowrap; font-size: 10px; letter-spacing: 0.04em; }
 }
