@@ -680,9 +680,9 @@
 .shot-card { display: none; }
 @media (max-width: 560px) {
   .home-hero .hero-devices.device-row {
-    display: flex; overflow: visible; gap: 12px; justify-content: center; margin-inline: 0; padding: 0;
+    display: flex; overflow: visible; gap: 6px; justify-content: center; width: calc(100% + 32px); max-width: none; margin-inline: -16px; padding: 0;
   }
-  .home .hero-devices .device { flex: 0 1 auto; width: calc(50% - 6px); max-width: 220px; aspect-ratio: 480 / 760; }
+  .home .hero-devices .device { flex: 0 1 auto; width: calc(50% - 3px); max-width: 250px; aspect-ratio: 480 / 720; }
   .home-hero .hero-devices + .swipe-dots { display: none; }
   .home-log .home-log-device .device { display: none; }
   .shot-card {
