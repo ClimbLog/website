@@ -19,6 +19,11 @@ airline names only (no logos), beta removed.
   screens; full-bleed globe with counting stats; HTML Airline Atlas cards built
   from the app's own profile and fleet data (names only, no logos, so the
   app's Atlas captures are never used here).
+- Slide mode (2026-12-22): at >= 1024px wide and >= 680px tall each homepage
+  section fills one screen under the nav and scroll snaps (mandatory) between
+  them; device widths derive from viewport height (--fit-h) so sections fit.
+  FAQ + CTA + footer are the last stretch. Phones and short windows scroll
+  normally, with swipeable device rows under 560px.
 - Done (Claude): shared nav/footer/head-theme partials + `tools/build.mjs`,
   mobile menu, "Get the app" CTA, focus styles, no-JS-safe reveal,
   `tools/serve.py`, beta removed everywhere. Support page rebuilt (quick
