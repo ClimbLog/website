@@ -103,6 +103,8 @@
 .sa-ok { color: #1E7B37; background: color-mix(in srgb, var(--success) 16%, transparent); }
 .sa-arrow { color: var(--text-secondary); }
 .sa-tag { color: var(--accent); background: color-mix(in srgb, var(--accent) 12%, transparent); }
+.sa-tag { gap: 5px; }
+.sa-tag svg { flex: none; }
 :root[data-theme='dark'] .sa-warn { color: #FFC56B; }
 :root[data-theme='dark'] .sa-ok { color: #7EE29A; }
 @media (prefers-color-scheme: dark) {
