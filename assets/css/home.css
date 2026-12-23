@@ -659,3 +659,15 @@
 @media (max-width: 560px) and (prefers-color-scheme: dark) {
   :root:not([data-theme='light']) .fa-next { color: #C4B0FF; background: rgba(196, 176, 255, 0.14); }
 }
+
+/* ---- Passport on phones: the shareable card itself, no phone around it ----
+   passport-card-*.webp is the light Passport screen cropped to the card, with
+   the year pills, Share and close buttons painted out.                      */
+.passport-card { display: none; }
+@media (max-width: 560px) {
+  .home-passport .passport-devices { display: none; }
+  .passport-card {
+    display: block; width: 100%; max-width: 360px; height: auto; margin-inline: auto; border-radius: 22px;
+    box-shadow: 0 24px 50px -22px rgba(0, 0, 0, 0.6), 0 0 0 1px rgba(255, 255, 255, 0.12);
+  }
+}

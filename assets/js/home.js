@@ -163,6 +163,7 @@
   const reset = (sec) => {
     Array.from(sec.children).forEach((k) => { k.style.zoom = ''; });
     sec.querySelectorAll('.device').forEach((d) => { d.style.height = ''; d.style.width = ''; d.style.aspectRatio = ''; });
+    sec.querySelectorAll('.passport-card').forEach((d) => { d.style.width = ''; });
   };
 
   const fit = () => {
@@ -176,6 +177,7 @@
       if (over <= 0) return;
       // 1) shorten the phone peeks in this section
       const devices = Array.from(sec.querySelectorAll('.device')).filter((d) => d.offsetParent !== null);
+      const cards = Array.from(sec.querySelectorAll('.passport-card')).filter((d) => d.offsetParent !== null);
       if (devices.length) {
         const h0 = Math.max(...devices.map((d) => d.getBoundingClientRect().height));
         const whole = devices.length === 1 && devices[0].classList.contains('passport-a');
@@ -188,10 +190,19 @@
         });
         over = sec.offsetHeight - avail;
       }
+      // 1b) the Passport card scales as a whole (never cropped)
+      if (over > 0 && cards.length) {
+        const card = cards[0];
+        const w0 = card.getBoundingClientRect().width;
+        const ratio = card.naturalWidth ? card.naturalHeight / card.naturalWidth : 1.575;
+        const w = Math.max(240, Math.round(w0 - over / ratio));
+        card.style.width = w + 'px';
+        over = sec.offsetHeight - avail;
+      }
       // 2) still over: scale the section's content a little
       if (over > 0) {
         const kids = Array.from(sec.children);
-        const floor = devices.length ? 0.86 : 0.8; // no peeks to shorten: allow a bit more
+        const floor = devices.length || cards.length ? 0.86 : 0.8; // no peeks to shorten: allow a bit more
         const z = Math.max(floor, avail / sec.offsetHeight).toFixed(3);
         kids.forEach((k) => { k.style.zoom = z; });
       }
