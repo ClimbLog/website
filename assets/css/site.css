@@ -641,7 +641,7 @@ select {
   .nav-cta { text-align: center; padding-block: 0.8rem; }
 }
 
-/* ---- Back to top (privacy, terms) ---------------------------------------- */
+/* ---- Back to top (home, privacy, terms) ---------------------------------------- */
 .back-to-top {
   position: fixed; right: max(var(--cl-space-lg), env(safe-area-inset-right)); bottom: max(var(--cl-space-lg), env(safe-area-inset-bottom));
   z-index: 90; display: inline-flex; align-items: center; gap: 6px;

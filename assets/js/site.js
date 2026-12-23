@@ -109,8 +109,10 @@ const STORE_LINKS = {
 (function backToTop() {
   const btn = document.querySelector('[data-back-to-top]');
   if (!btn) return;
-  const update = () => btn.classList.toggle('is-visible', window.scrollY > window.innerHeight * 1.2);
+  const update = () => btn.classList.toggle('is-visible', window.scrollY > window.innerHeight * 0.8);
   window.addEventListener('scroll', update, { passive: true });
+  window.addEventListener('scrollend', update, { passive: true });
+  window.addEventListener('pageshow', update);
   update();
   btn.addEventListener('click', (e) => {
     e.preventDefault();
